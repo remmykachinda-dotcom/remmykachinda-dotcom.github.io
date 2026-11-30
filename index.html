@@ -3,177 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MamaCare - Mama Salama na Mtoto</title>
+<title>Mama Salama na Mtoto AI</title>
 <style>
-body{font-family:Arial,sans-serif;background:#fff5f7;margin:0;padding:15px}
-h1{text-align:center;color:#d81b60}
-#chat{background:white;border-radius:15px;padding:15px;max-width:650px;margin:auto;box-shadow:0 0 10px #ddd}
-#msgs{min-height:250px}
-.msg{margin:8px 0;padding:12px;border-radius:10px;white-space:pre-line;line-height:1.6}
-.user{background:#fce4ec;text-align:right}
-.bot{background:#e8f5e9}
-input{width:72%;padding:12px;border-radius:10px;border:1px solid #ccc}
-button{padding:12px 18px;background:#d81b60;color:white;border:none;border-radius:10px}
-small{display:block;text-align:center;color:#777;margin-top:10px}
+body{font-family:Arial; background:#fff0f5; margin:0; padding:15px; text-align:center}
+.logo{font-size:28px; font-weight:bold; color:#e91e63}
+.card{background:white; border-radius:15px; padding:15px; margin:10px 0; text-align:left; box-shadow:0 2px 8px #ddd}
+input{width:85%; padding:12px; border-radius:20px; border:1px solid #e91e63; font-size:16px}
+button{background:#e91e63; color:white; padding:12px 25px; border:none; border-radius:20px; margin-top:10px; font-size:16px}
+.jibu{background:#e8f5e9; border-left:4px solid green}
+.badge{background:#e91e63; color:white; padding:5px 10px; border-radius:20px; font-size:12px; display:inline-block; margin:2px}
 </style>
 </head>
 <body>
-<h1>🤱 MamaCare</h1>
-<div id="chat">
-<div id="msgs"><div class="msg bot">Karibu sana! Mimi ni MamaCare. Niulize chochote kati ya hivi 12:\n\n1. Chanjo\n2. Kangaroo\n3. Maambukizi\n4. Kunyonyesha / Dalili za hatari kwa mtoto\n5. Dalili za hatari baada ya kujifungua\n6. Mimba\n7. Lishe\n8. Uzazi wa mpango\n9. Homa na Kuhara\n10. Malaria na Maambukizi ya mkojo\n11. Maandalizi ya kujifungua\n12. Uzazi salama</div></div>
-<br>
-<input id="q" placeholder="Andika swali lako hapa...">
-<button onclick="send()">Tuma</button>
-<small>MamaCare sio daktari. Dalili za hatari - nenda hospitali haraka.</small>
+
+<div class="logo">💗 Mama Salama na Mtoto AI</div>
+<p>Karibu Mama, uliza swali lolote. Mada 40 zote zipo ndani.</p>
+
+<div class="card">
+<b>Karibu sana! Mimi ni Mama Salama na Mtoto AI.</b><br><br>
+<b>Bonyeza mada yoyote hapa chini, au andika swali lako:</b><br><br>
+<span class="badge" onclick="uliza('tathmini')">0. Tathmini ya Vifo</span>
+<span class="badge" onclick="uliza('kunyonyesha')">1. Kunyonyesha</span>
+<span class="badge" onclick="uliza('maziwa hayatoki')">2. Maziwa</span>
+<span class="badge" onclick="uliza('uji')">3. Uji wa Lishe</span>
+<span class="badge" onclick="uliza('mpango wa kujifungua')">4. Mpango wa Kujifungua</span>
+<span class="badge" onclick="uliza('dalili hatari mama')">5. Dalili Hatari Mama</span>
+<span class="badge" onclick="uliza('dalili hatari mtoto')">6. Dalili Hatari Mtoto</span>
+<span class="badge" onclick="uliza('usafi')">7. Usafi</span>
+<span class="badge" onclick="uliza('kitovu')">8. Kitovu</span>
+<span class="badge" onclick="uliza('chanjo')">9. Chanjo</span>
+<span class="badge" onclick="uliza('kuhara')">10. Kuhara</span>
+<span class="badge" onclick="uliza('homa')">11. Homa na Malaria</span>
+<span class="badge" onclick="uliza('damu')">12. Upungufu wa Damu</span>
+<span class="badge" onclick="uliza('utapiamlo')">13. Utapiamlo</span>
+<span class="badge" onclick="uliza('mimba')">14. Mlo wa Mimba</span>
+<span class="badge" onclick="uliza('uzazi wa mpango')">15. Uzazi wa Mpango</span>
+<span class="badge" onclick="uliza('kazi nzito')">16. Kazi Nzito</span>
+<span class="badge" onclick="uliza('baba')">17. Baba Kushiriki</span>
+<span class="badge" onclick="uliza('mtoto analia')">18. Mtoto Analia</span>
+<span class="badge" onclick="uliza('meno')">19. Meno</span>
+<span class="badge" onclick="uliza('kucheza')">20. Kucheza</span>
+<span class="badge" onclick="uliza('maji')">21. Maji na Vyoo</span>
+<span class="badge" onclick="uliza('ngozi')">22. Ngozi</span>
+<span class="badge" onclick="uliza('upasuaji')">23. Upasuaji</span>
+<span class="badge" onclick="uliza('mawazo')">24. Mawazo</span>
+<span class="badge" onclick="uliza('maambukizi ujauzito')">25. Maambukizi Ujauzito</span>
+<span class="badge" onclick="uliza('maambukizi kujifungua')">26. Maambukizi Kujifungua</span>
+<span class="badge" onclick="uliza('maambukizi kunyonyesha')">27. Maambukizi Kunyonyesha</span>
+<span class="badge" onclick="uliza('mtoto kufariki')">28. Mtoto Kufariki</span>
+<span class="badge" onclick="uliza('wadau')">29. Wadau</span>
+<span class="badge" onclick="uliza('unyanyapaa')">30. Unyanyapaa</span>
+<span class="badge" onclick="uliza('cancer')">31. Cancer</span>
+<span class="badge" onclick="uliza('ukatili')">32. Ukatili</span>
+<span class="badge" onclick="uliza('tendo la ndoa')">33. Tendo la Ndoa</span>
+<span class="badge" onclick="uliza('kadi moja')">34. Kadi Moja</span>
+<span class="badge" onclick="uliza('vijana')">35. Vijana</span>
+<span class="badge" onclick="uliza('kupoteza mtoto')">36. Kupoteza Mtoto</span>
+<span class="badge" onclick="uliza('vifaa dharura')">37. Vifaa Dharura</span>
+<span class="badge" onclick="uliza('mkunga')">38. Mkunga wa Jadi</span>
+<span class="badge" onclick="uliza('haki')">39. Haki za Mama</span>
+<span class="badge" onclick="uliza('hitimisho')">40. Hitimisho</span>
 </div>
+
+<div id="chat"></div>
+
+<input id="swali" placeholder="Andika swali lako hapa...">
+<br>
+<button onclick="jibu()">Tuma</button>
+
+<p style="font-size:12px; color:grey;">Mama Salama na Mtoto AI sio daktari. Dalili za hatari - nenda hospitali haraka.<br><br>Imetengenezwa na Mheshimiwa Remmy Kachinda</p>
+
 <script>
-function send(){
-  let input=document.getElementById("q");
-  let q=input.value.toLowerCase().trim();
-  if(!q) return;
-  let msgs=document.getElementById("msgs");
-  msgs.innerHTML+='<div class="msg user">'+input.value+'</div>';
-  let reply="";
+function uliza(s){ document.getElementById('swali').value = s; jibu(); }
 
-  // 1. CHANJO - MOJA MOJA KWANZA
-  if(q.includes("bcg")){
-    reply="💉 BCG ni nini?\n\n• Chanjo ya kwanza ya mtoto.\n• Inachomwa SIKU YA KUZALIWA.\n• Inachomwa BEGA LA KUSHOTO, kwenye ngozi.\n• Inazuia Kifua Kikuu (TB) kali kwa watoto.\n• Baada ya wiki kadhaa, sehemu ya kuchomwa inaweza kuota kidonda kidogo - ni kawaida. Usiikamue, usiipake chochote.";
-  }
-  else if(q.includes("penta") || q.includes("pentavalent")){
-    reply="💉 PENTA (Pentavalent):\n\n• Inachomwa mara 3: Wiki 6, Wiki 10, Wiki 14.\n• Inachomwa PAJA LA KUSHOTO, sindano kwenye misuli.\n• Inazuia magonjwa 5 kwa pamoja: Diphtheria, Pepopunda, Kifaduro, Hepatitis B, Hib.\n• Baada ya kuchomwa mtoto anaweza kupata homa kidogo na paja kuvimba - mnyonyeshe sana.";
-  }
-  else if(q.includes("polio")){
-    reply="💉 POLIO:\n\n• Ni MATONE MDOMONI, sio sindano (isipokuwa IPV ambayo ni sindano).\n• Inatolewa: Siku ya kuzaliwa, Wiki 6, Wiki 10, Wiki 14, na IPV Wiki 14.\n• Inazuia ugonjwa wa kupooza miguu (Polio).\n• Kama mtoto amekosa dozi, nenda kliniki haraka.";
-  }
-  else if(q.includes("chanjo") || q.includes("surua") || q.includes("measles")){
-    reply="💉 CHANJO ZOTE ZA MTOTO - MUDA NA SEHEMU YA MWILI:\n\n1. SIKU YA KUZALIWA:\n• BCG - Bega la kushoto, kwenye ngozi. Inazuia Kifua Kikuu.\n• Polio 0 - Matone mdomoni. Inazuia Polio.\n\n2. WIKI 6 (Mwezi 1 na nusu):\n• Pentavalent 1 - Paja la kushoto. Inazuia Diphtheria, Pepopunda, Kifaduro, Hepatitis B, Hib.\n• PCV 1 - Paja la kulia. Inazuia Nimonia na Uti wa mgongo.\n• Polio 1 - Matone mdomoni.\n• Rotavirus 1 - Matone mdomoni. Inazuia Kuhara kali.\n\n3. WIKI 10:\n• Pentavalent 2 - Paja la kushoto.\n• PCV 2 - Paja la kulia.\n• Polio 2 - Matone mdomoni.\n• Rotavirus 2 - Matone mdomoni.\n\n4. WIKI 14:\n• Pentavalent 3 - Paja la kushoto.\n• PCV 3 - Paja la kulia.\n• Polio 3 - Matone mdomoni.\n• IPV - Paja, sindano. Inazuia Polio.\n\n5. MIEZI 9:\n• Measles Rubella 1 (Surua) - Mkono wa kushoto juu, kwenye ngozi. Inazuia Surua na Rubella.\n• Vitamin A - Matone mdomoni.\n\n6. MIEZI 18:\n• Measles Rubella 2 - Mkono wa kushoto juu.\n• Vitamin A - Matone mdomoni.\n\n👉 UKIKOSA CHANJO: Nenda kliniki haraka, usisubiri tarehe nyingine.\n👉 BAADA YA CHANJO: Sehemu ya kuchomwa inaweza kuvimba kidogo na mtoto kupata homa kidogo. Mnyonyeshe sana. Usipake chochote. Homa ikizidi, nenda kliniki.";
-  }
-  // ZIADA MPYA - 7 MASWALI MAPYA
-  else if(q.includes("uzazi salama")){
-    reply="🤰 UZAZI SALAMA NI NINI?\n\n• Ni kujifungua HOSPITALI au KITUO CHA AFYA, mbele ya mkunga au daktari, SI NYUMBANI.\n• Ni kwenda kliniki mara 8 wakati wa mimba.\n• Ni kupata chanjo na vipimo wakati wa mimba.\n• Ni kuwa na mpango wa usafiri na pesa ya dharura.\n\n👉 Uzazi salama unaokoa maisha mawili: ya mama na ya mtoto.";
-  }
-  else if(q.includes("muda gani") && q.includes("kunyonya") || q.includes("anapaswa kunyonya")){
-    reply="🤱 JE MTOTO ANAPASWA KUNYONYA MUDA GANI?\n\n• Miezi 6 ya kwanza: Maziwa ya mama TU. Hakuna maji, hakuna uji.\n• Mwezi wa 6 hadi miaka 2: Endelea kumnyonyesha + mpe chakula kingine.\n• Kila mara: Kila ziwa dakika 10-15 au hadi ashibe.\n• Mara ngapi: Mara 8-12 kwa siku, hata usiku.";
-  } 
-  else if(q.includes("maziwa ya mwanzo") || q.includes("faida za maziwa") || q.includes("kolostramu")){
-    reply="💛 FAIDA ZA MAZIWA YA MWANZO (KOLOSTRAMU) KWA MTOTO - KWA UFASAHA KABISA:\n\n• Ni maziwa ya kwanza ya manjano, mazito kidogo, yanayotoka siku 1-3 baada ya mama kujifungua. Sio machafu, sio mabovu - ni DAWA.\n\n1. NI CHANJO YA KWANZA YA MTOTO:\n• Yanampa mtoto kinga dhidi ya magonjwa mengi. Yanajenga ulinzi wa mwili wake kabla hajapata chanjo za kliniki.\n\n2. YANAMSAIDIA KUSAFISHA MMENG'ENYO WA CHAKULA:\n• Hii ndiyo point kubwa uliyoisema, Mkuu! Maziwa haya yana kitu kinaitwa laxative asili - yanamsaidia mtoto kutoa kinyesi cha kwanza cheusi kinaitwa meconium.\n• Kinyesi hiki kikiwa ndani muda mrefu, kinamletea mtoto manjano na maumivu ya tumbo. Kolostramu inakiosha na kuusafisha utumbo wake.\n• Baada ya kuusafisha utumbo, chakula na maziwa mengine yanapita vizuri, mtoto hanapata choo ngumu, halali vizuri na hanalilia tumbo.\n\n3. YANAMSAIDIA KUONDOA MANJANO:\n• Yanapomsaidia kutoa kinyesi cha kwanza haraka, manjano ya mwilini yanatoka na mtoto haraka. Bila kolostramu, manjano yanakaa muda mrefu na yanamdhuru mtoto.\n\n4. YANAJAZA TUMBO LAKE DOGO:\n• Tumbo la mtoto mchanga ni dogo sana, kama size ya bonge la cherry. Kolostramu kidogo kinamtosha kabisa. Usidhani ni kidogo, kinamtosha.\n\n5. NI RAHISI KUYAMENG'ENYA:\n• Ni mepesi tumboni, hayamletei mtoto gesi, kuhara wala kuvimbiwa. Ni chakula bora kuliko chochote siku za kwanza.\n\n6. YANAMSAIDIA KUKUA VIZURI NA AKILI NZURI:\n• Yana protini nyingi, vitamini A nyingi na virutubisho vinavyomjenga ubongo, macho na mifupa ya mtoto.\n\n7. YANAMKINGA NA MAAMBUKIZI YA TUMBO:\n• Yanaweka safu ya ulinzi ndani ya utumbo wake, ili vijidudu visimdhuru. Ndiyo maana watoto wanaopewa kolostramu hawaharishi sana.\n\n8. YANAMSAIDIA MAMA PIA:\n• Mtoto akinyonya maziwa haya, tumbo la mama linarudi haraka, na damu ya baada ya kujifungua inasimama haraka.\n\n⚠️ USIYATUPE KABISA! Wamama wengine huyatupa wakidhani ni machafu au ni maziwa mabovu - HAPANA. Ukimtupia, unamtupia mtoto dawa yake ya kwanza. Mnyonyeshe mtoto ndani ya saa 1 baada ya kuzaliwa ili ayapate yote.";ondoa manjano.\n\n⚠️ USIYATUPE! Sio machafu, ni dawa. Mnyonyeshe mtoto ndani ya saa 1 baada ya kuzaliwa.";
-  }
-  else if(q.includes("cancer") || q.includes("saratani")){
-    reply="🎗️ CANCER (SARATANI) NI NINI?\n\n• Ni seli za mwili kukua haraka bila mpangilio na kuharibu sehemu nyingine.\n• Kwa mama: saratani ya shingo ya kizazi na ya matiti ndizo zinazojulikana zaidi.\n• Dalili: Kutokwa damu isiyo ya kawaida, kidonda kisichopona, uvimbe kwenye matiti.\n\n👉 Nenda kliniki kupimwa mapema. Ukigundulika mapema, unatibika.";
-  }
-  else if(q.includes("jinsi") || q.includes("jinsia")){
-    reply="👧👦 JINSI NA JINSIA NI NINI?\n\n• JINSI: Tofauti ya mwili mtu anazaliwa nayo - msichana au mvulana.\n• JINSIA: Majukumu na matarajio jamii inawapa wanawake na wanaume. Mfano 'wasichana wanapika' - hizo ni za kijinsia, sio za kuzaliwa nazo.\n• Wote wana haki sawa ya elimu, afya, chakula na upendo.";
-  }
-  else if(q.includes("unyanyasaji")){
-    reply="🛡️ UNYANYASAJI WA KIJINSIA NI NINI?\n\n• Ni kumfanyia mtu jambo baya kuhusiana na mwili wake bila ridhaa yake. Mfano: Kumgusa sehemu za siri bila kukubali, kumtishia, kumlazimisha.\n• Hii ni KOSA, sio kosa la aliyefanyiwa.\n• Kama imetokea: Mwambie mtu unayemwamini HARAKA na nenda kituo cha afya SIKU HIYO HIYO.";
-  }
-  else if(q.includes("unyanyapaa")){
-    reply="💔 UNYANYAPAA NI NINI?\n\n• Ni kumdharau, kumsema vibaya, kumtenga mtu kwa sababu ya ugonjwa au kilichomfanyikia. Mfano: Kumtenga mama mwenye VVU.\n• Unyanyapaa unamfanya mtu aogope kwenda kliniki.\n• Badala yake: Msikilize, mpe upendo, msaidie kwenda kliniki.";
-  }
-  else if(q.includes("mume") && q.includes("mjamzito") || q.includes("anakutana na mume")){
-    reply="🤰 MAMA MJAMZITO - KUKUTANA NA MUME, HADI MIEZI MINGAPI?\n\n• Kama mimba haina shida, anaweza kuendelea hadi mwisho wa mimba.\n• Hakuna mwezi wa lazima wa kuacha, kama daktari hajamwambia aache.\n• Epuka kama: Anatokwa damu, maumivu makali, maji yametoka, daktari amemwambia apumzike.\n• Baada ya kujifungua: Subiri wiki 6 hadi daktari amruhusu.";
-  }  else if(q.includes("takwimu") || q.includes("vifo") && q.includes("uzazi") || q.includes("vizazi hai")){
-    reply="📊 TAKWIMU ZA VIFO VITOKANAVYO NA UZAZI:\n\nHizi huitwa viwango, huhesabiwa kwa kila vizazi hai 1,000 au 100,000:\n\n• VIFO VYA MAMA (Maternal Mortality): Mama anayefariki wakati wa mimba, wakati wa kujifungua, au siku 42 baada ya kujifungua, kwa sababu ya mimba.\n• VIFO VYA WATOTO WACHANGA (Neonatal): Mtoto anayefariki siku 0-28 baada ya kuzaliwa.\n• VIFO VYA WATOTO CHINI YA MIAKA 5 (Under-5): Mtoto anayefariki kabla hajafikisha miaka 5.\n\n👉 Namba kamili hubadilika kila mwaka na kila mkoa. Usitunge namba. Namba rasmi hupatikana kwenye Ripoti ya Afya ya Taifa (TDHS) na Wizara ya Afya. Kwenye kliniki yako, muulize muuguzi atakupa takwimu za mkoa wenu.\n\n• Kwa nini hizi takwimu ni muhimu? Zinatuonyesha kama uzazi salama unaboreka au la. Zikishuka, maana yake mama na watoto wengi wanaokolewa.";
-  }
-  else if(q.includes("mila") || q.includes("desturi")){
-    reply="🌍 MILA NA DESTURI NI NINI? FAIDA NA HASARA ZAKE:\n\n• MILA NA DESTURI: Ni tabia, imani na sheria ambazo jamii imekuwa ikizifuata kwa muda mrefu. Mfano: Kuwapa watoto majina, sherehe za kuzaliwa, kumnyonyesha mtoto.\n\nFAIDA:\n• Zinaleta umoja, heshima na utambulisho wa jamii.\n• Baadhi zinasaidia afya: Kumnyonyesha mtoto, kumpa mama mjamzito chakula bora, kumtunza mama baada ya kujifungua.\n\nHASARA (mila hatarishi):\n• Kujifungulia nyumbani badala ya hospitali.\n• Kutoa maziwa ya mwanzo (kolostramu) - hii ni hatari, maziwa hayo ni dawa.\n• Ukeketaji kwa wasichana - ni hatari, ni kosa na unasababisha maumivu, maambukizi na shida wakati wa kujifungua.\n• Kumuoza mtoto mdogo / ndoa za utotoni - inaharibu elimu na afya ya msichana.\n• Kumnyima mama mjamzito vyakula fulani - inamfanya akose lishe.\n\n👉 Tuchukue mila nzuri, tuache mila hatarishi zinazoua mama na watoto.";
-  }
-  else if(q.includes("wadau")){
-    reply="🤝 WADAU NI WAKINA NANI KWENYE MASUALA YA AFYA?\n\n• Wadau ni watu wote wanaohusika kufanya afya ya mama na mtoto iwe bora:\n\n1. FAMILIA: Baba, mama, bibi, babu - wanamlea mama na mtoto.\n2. JAMII: Mwenyekiti wa kijiji, viongozi wa dini, wazee wa mila.\n3. WAHUDUMU WA AFYA: Wauguzi, wakunga, madaktari, wahudumu wa afya ngazi ya jamii (CHW).\n4. SERIKALI: Wizara ya Afya, Halmashauri, Zahanati na Vituo vya Afya.\n5. SHULE: Walimu - wanafundisha elimu ya afya.\n6. MASHIRIKA: UNICEF, WHO, wadau wa maendeleo na NGOs - wanasaidia chanjo, mafunzo na vifaa.\n7. WADAU WA KIJAMII: Madereva wa bodaboda - wanasaidia usafiri wa dharura, vikundi vya akiba.\n\n👉 Afya ya mama sio kazi ya muuguzi peke yake, ni kazi ya wote.";
-  }
-  else if(q.includes("hpv")){
-    reply="💉 HPV NI NINI?\n\n• HPV ni virusi vinavyoambukizwa kwa njia ya kujamiiana. Watu wengi wanavipata bila kujua.\n• Aina fulani za HPV husababisha SARATANI YA SHINGO YA KIZAZI kwa wanawake baada ya miaka mingi.\n• KINGA: Kuna CHANJO ya HPV. Inatolewa kwa wasichana wenye umri wa miaka 9-14, kabla hawajaanza mahusiano. Inatolewa kliniki na shuleni, dozi 2.\n• Kama tayari ni mtu mzima, nenda kliniki kupima shingo ya kizazi. Ukipimwa mapema, unatibika.\n\n👉 Chanjo ya HPV sio ya kumfanya msichana aolewe mapema, ni ya kumkinga na saratani.";
-  }
-  else if(q.includes("elimu shirikishi") || q.includes("shirikishi")){
-    reply="📚 ELIMU SHIRIKISHI NI NINI?\n\n• Ni elimu ambayo mama, baba, familia na jamii wanashiriki pamoja kujifunza, sio muuguzi peke yake anayezungumza.\n• Mfano kliniki: Muuguzi anauliza, mama anauliza maswali, wamama wanajadili pamoja, wanaonyeshana jinsi ya kumnyonyesha, jinsi ya kuvaa mtoto mgongoni.\n• Faida: Watu wanaelewa zaidi, wanakumbuka zaidi, wanaacha aibu ya kuuliza, na wanasaidiana nyumbani.\n• MamaCare hii ni mfano wa elimu shirikishi - wewe unauliza, mimi najibu, tunajifunza pamoja.\n\n👉 Afya bora inakuja wakati tunajifunza pamoja, sio tunapokariri peke yetu.";
-  }
-  // 2. KANGAROO
-  else if(q.includes("kangaroo") || q.includes("njiti")){
-    reply="🦘 HUDUMA YA KANGAROO KWA MTOTO NJITI (aliyezaliwa kabla ya wakati):\n\n1. NGOZI KWA NGOZI:\n• Mvulie mtoto nguo, abaki na nepi tu.\n• Mweke kifuani kwako, tumbo lake liguse kifua chako.\n• Vaa shati kubwa au kanga inayomfunika mgongoni.\n• Fanya hivi masaa mengi kwa siku, hata masaa 20. Mama ndiye bora, baba anaweza pia.\n\n2. JOTO:\n• Kangaroo inampa mtoto joto la mwili wako. Usimfunike uso, ili apumue vizuri.\n• Usimwogesha kwa maji baridi.\n\n3. KUNYONYESHA:\n• Mnyonyeshe kila baada ya saa 1-2, hata usiku. Maziwa ya mama ndiyo dawa yake kubwa.\n• Kama hanyonyi vizuri, kamua maziwa umpe kwa kijiko safi.\n\n4. KUMUANGALIA:\n• Angalia kama anapumua vizuri, ananyonyesha, anakojoa na kujisaidia.\n• Mpime uzito kliniki mara kwa mara.\n\n⚠️ NENDA HOSPITALI HARAKA KAMA:\n• Anapoa sana au ana joto kali\n• Hapumui vizuri, anapumua haraka au anashindwa kupumua\n• Hanyonyi kabisa\n• Anakuwa mweusi, mweupe au manjano sana\n• Anatetemeka au anapata degedege";
-  }
+function jibu(){
+  var s = document.getElementById('swali').value.toLowerCase();
+  var chat = document.getElementById('chat');
+  if(s.trim() === ""){ alert("Andika swali kwanza Mama"); return; }
+  var j = "";
 
-  // 3. MAAMBUKIZI - 3
-  else if(q.includes("maambukizi") && q.includes("ujauzito") || q.includes("maambukizi") && q.includes("mimba") || q.includes("maambukizi") && q.includes("mjamzito")){
-    reply="🦠 MAAMBUKIZI WAKATI WA UJAUZITO:\n\n• Maambukizi ya njia ya mkojo (UTI): Mama anakojoa mara kwa mara, anachoma wakati wa kukojoa, maumivu chini ya tumbo. Yanahitaji dawa kutoka kliniki, usijitibu.\n• Malaria: Homa, kutetemeka, kichwa kuuma. Lala kwenye chandarua kila siku na nenda kliniki mara moja ukipata homa.\n• Maambukizi ya ukeni: Kutoa majimaji yenye harufu mbaya, kuwasha, maumivu. Nenda kliniki, usiweke dawa za kienyeji ukeni.\n• VVU, Kaswende, Hepatitis B: Hupimwa kliniki wakati wa ujauzito. Kama mama ana maambukizi haya, akianza dawa mapema, mtoto anaweza kuzaliwa salama bila kuambukizwa.\n• Kuhara na Minyoo: Osha mikono, kunywa maji safi ya kuchemsha, kula chakula safi.\n\n👉 KANUNI: Mama mjamzito akipata homa, kutoa harufu mbaya ukeni, maumivu ya kukojoa, au maji ya harufu mbaya, asiingoje - aende kliniki siku hiyo hiyo.";
-  }
-  else if(q.includes("maambukizi") && q.includes("kujifungua")){
-    reply="🦠 MAAMBUKIZI WAKATI WA KUJIFUNGUA:\n\n• Mama anapaswa kujifungulia hospitali au kituo cha afya, si nyumbani, ili apate mazingira safi na vifaa safi.\n• Mkunga anapaswa kutumia glavu safi, na vifaa safi, na kukata kitovu kwa kitu safi.\n• Baada ya kujifungua, kitovu cha mtoto kisiwekwe madawa ya kienyeji, majivu au kinyesi. Kikauke chenyewe. Osha mikono kabla ya kukishika.\n• Mama asifanye ngono hadi atakapopona na daktari amruhusu, kawaida wiki 6.\n• Mama aoge kwa maji safi, abadili pedi mara kwa mara, na aende kliniki kama anatoa maji yenye harufu mbaya ukeni, ana homa au maumivu makali.\n\n👉 UKIONA: Homa baada ya kujifungua, damu yenye harufu mbaya, maumivu makali ya tumbo, au sehemu ya kushona kutoa usaha - nenda hospitali HARAKA, huo ni maambukizi.";
-  }
-  else if(q.includes("maambukizi") && q.includes("kunyonyesha")){
-    reply="🦠 MAAMBUKIZI WAKATI WA KUNYONYESHA:\n\n• Maambukizi ya chuchu (Mastitis): Ziwa linavimba, linakuwa jekundu, linauma sana na mama anapata homa. Sababu kubwa ni mtoto kunyonya vibaya. Mnyonyeshe mara kwa mara, usiache maziwa yagande. Weka kitambaa cha maji vuguvugu. Kama homa haiendi, nenda kliniki.\n• Chuchu kupasuka: Mtoto hakushika ziwa vizuri. Hakikisha anashika chuchu na sehemu kubwa ya ziwa. Usipake madawa. Endelea kumnyonyesha.\n• Thrush (Upele mdomoni mwa mtoto): Mtoto ana vitu vyeupe mdomoni, hanyonyi vizuri. Mama anaweza kupata maumivu ya chuchu. Nenda kliniki, mtoto na mama mnapewa dawa wote wawili.\n• Kama mama ana VVU: Aendelee kunywa dawa zake kila siku na amnyonyeshe mtoto maziwa ya mama tu miezi 6, bila kumchanganyia chochote, kama daktari alivyomwambia.\n\n👉 Osha mikono na chuchu kwa maji safi kabla ya kunyonyesha.";
-  }
-  else if(q.includes("maambukizi")){
-    reply="🦠 MAAMBUKIZI - NIULIZE MAALUM:\n\n• Andika: 'maambukizi wakati wa ujauzito'\n• Andika: 'maambukizi wakati wa kujifungua'\n• Andika: 'maambukizi wakati wa kunyonyesha'\n\nNitakujibu kwa kina kila moja.";
-  }
+  if(s.includes("tathmini") || s.includes("vifo duniani")){ j = "<b>MADA 0: TATHMINI YA VIFO</b><br>Maana: Duniani kwa vizazi 100,000, wamama 197 wanafariki. Wachanga 17.2 kwa 1,000, watoto 37.4 kwa 1,000 kabla ya miaka 5. 2018 ilikuwa 211 / 17.9 / 39. Tumepunguza kidogo tu.<br><br>Cha kufanya: Jifunze dalili mapema, andaa mpango wa kujifungua, nenda kliniki mara 8.<br><br>Hitimisho: Mama 1 ukimuokoa, umeokoa familia nzima."; }
+  else if(s.includes("kunyonyesha")){ j = "<b>MADA 1: KUNYONYESHA - MIKAO 4</b><br>1. Kifua kwa kifua<br>2. Kulala ubavu<br>3. Chini ya kwapa - Football<br>4. Kukaa wima<br><br>Ishara sahihi: Mdomo umefunguka, ameshika sehemu kubwa ya giza, mama haumwi, anameza.<br><br>Hospitali: Chuchu zimepasuka na usaha.<br><br>Hitimisho: Maziwa yako yanatosha."; }
+  else if(s.includes("maziwa")){ j = "<b>MADA 2: MAZIWA HAYATOKI</b><br>Chanzo: Kuto kunyonyesha mara nyingi, mawazo, maji kidogo, lishe duni.<br><br>Cha kufanya: Nyonyesha kila saa 2-3 hata usiku, kunywa maji lita 3, kula uji wa uwele, dagaa, mchicha, karanga.<br><br>Hospitali: Mtoto hapati mkojo mara 6 kwa siku.<br><br>Hitimisho: Ukizidi kunyonyesha, maziwa yanazidi."; }
+  else if(s.includes("uji") || s.includes("lishe")){ j = "<b>MADA 3: UJI WA LISHE - VIPIMO SAHIHI</b><br>Mahindi 2 vikombe + Mtama 1 + Soya 0.5 + Karanga 0.5. Saga pamoja.<br><br>Pika: Vijiko 3 vya unga + kikombe 1 maji + kijiko 1 mafuta.<br><br>Mpe mara 3-4 kwa siku baada ya miezi 6. Ongeza yai, dagaa, mchicha.<br><br>Hitimisho: Uji wa nyumbani ni dawa na chakula."; }
+  else if(s.includes("mpango") || s.includes("maandalizi")){ j = "<b>MADA 4: MPANGO WA KUJIFUNGUA + VIFAA VYOTE</b><br>Vifaa vya Mama: Kanga 4, Taulo 2, Pedi 1 pakti, Sabuni, Chupi 3, Kadi ya kliniki, Pesa, Namba ya dereva<br><br>Vifaa vya Mtoto: Nguo 3, Shuka 2, Soksi na kofia, Pampers, Mafuta<br><br>Vifaa vya Baba: Pesa, Simu yenye chaji, Namba ya hospitali<br><br>Hitimisho: Mama aliyejiandaa hajapata shida usiku wa manane."; }
+  else if(s.includes("dalili") && s.includes("mama")){ j = "<b>MADA 5: DALILI ZA HATARI KWA MAMA MJAMZITO</b><br>- Damu nyingi inatoka<br>- Kichwa kikali + macho yanaona weusi<br>- Miguu na uso kuvimba sana<br>- Homa kali<br>- Mtoto hasogei tumboni<br>- Kutapika sana<br><br>🚨 HOSPITALI SASA HIVI: Dalili yoyote = nenda hospitali, usisubiri.<br><br>Hitimisho: Kufika mapema kunaokoa maisha mawili."; }
+  else if(s.includes("dalili") && s.includes("mtoto")){ j = "<b>MADA 6: DALILI ZA HATARI KWA MTOTO MCHANGA</b><br>- Hanyonyi kabisa<br>- Mwili baridi au moto sana<br>- Anapumua kwa shida<br>- Ngozi njano sana<br>- Kitovu kinatoa usaha na kunuka<br>- Anatetemeka<br><br>🚨 HOSPITALI SASA HIVI. Usimpe dawa nyumbani."; }
+  else if(s.includes("usafi")){ j = "<b>MADA 7: USAFI WA MAMA NA MTOTO</b><br>Mama oga kila siku, badilisha pedi kila saa 4. Mtoto osha kwa maji ya uvuguvugu. Nawa mikono kabla ya kumshika mtoto.<br><br>Hospitali: Sehemu ya uzazi inanuka na usaha, mama ana homa.<br><br>Hitimisho: Usafi ni dawa ya kwanza."; }
+  else if(s.includes("kitovu")){ j = "<b>MADA 8: KITOVU</b><br>Kiacha kiwe kavu na wazi. Usiweke mafuta, majivu, dawa ya kienyeji. Kisafishe na maji safi kama kimechafuka.<br><br>Hospitali: Kinatoa usaha, kinanuka, ngozi karibu imekuwa nyekundu na moto.<br><br>Hitimisho: Kitovu kikavu huanguka chenyewe siku 5-15."; }
+  else if(s.includes("chanjo")){ j = "<b>MADA 9: CHANJO</b><br>Maana: Chanjo ni kinga. Mtoto akipata chanjo anakuwa na askari mwilini.<br><br>Cha kufanya: Fuata ratiba yote ya kliniki, beba kadi ya chanjo.<br><br>Hospitali: Homa kali baada ya chanjo.<br><br>Hitimisho: Chanjo ni haki ya kila mtoto."; }
+  else if(s.includes("kuhara")){ j = "<b>MADA 10: KUHARA</b><br>Chanzo: Maji machafu, mikono michafu.<br><br>Cha kufanya: Mpe ORS - lita 1 maji safi + kijiko 1 sukari + nusu kijiko chumvi. Endelea kumnyonyesha.<br><br>🚨 Hospitali: Macho yameingia ndani, damu kwenye kinyesi.<br><br>Hitimisho: ORS inaokoa maisha."; }
+  else if(s.includes("homa") || s.includes("malaria")){ j = "<b>MADA 11: HOMA NA MALARIA</b><br>Mpe maji mengi, futa mwili kwa kitambaa cha maji ya uvuguvugu, lala kwenye chandarua kila siku.<br><br>🚨 Hospitali: Homa zaidi ya siku 2, mtoto anatetemeka, analala sana.<br><br>Hitimisho: Chandarua ni kinga imara."; }
+  else if(s.includes("damu")){ j = "<b>MADA 12: UPUNGUFU WA DAMU</b><br>Chanzo: Kutokula vyakula vya damu, malaria, minyoo.<br><br>Cha kufanya: Kula dagaa, samaki, nyama, mchicha, kunde. Kunywa dawa za damu za kliniki.<br><br>Hitimisho: Damu ni nguvu ya mama."; }
+  else if(s.includes("utapiamlo")){ j = "<b>MADA 13: UTAPIAMLO</b><br>Dalili: Nywele nyekundu, uvimbe miguuni, tumbo kubwa, anachoka.<br><br>Cha kufanya: Mpe vyakula 5 kwa siku, ongeza karanga, mayai, dagaa.<br><br>Hospitali: Uvimbe miguuni, hawezi kula.<br><br>Hitimisho: Utapiamlo unatibika ukigundulika mapema."; }
+  else if(s.includes("mimba")){ j = "<b>MADA 14: MLO BORA KWA MAMA MJAMZITO</b><br>Kula mara 4-5 kwa siku. Kula wali, ugali + nyama, dagaa, mayai + mboga na matunda. Kunywa maji lita 3. Kunywa folic acid.<br><br>Hitimisho: Chakula cha mama ni chakula cha mtoto."; }
+  else if(s.includes("uzazi wa mpango")){ j = "<b>MADA 15: UZAZI WA MPANGO</b><br>Kupanga watoto ili mama apumzike. Ongea na mumewe, nenda kliniki kuchagua njia - sindano, vidonge, kitanzi, kondomu.<br><br>Hitimisho: Kupanga ni upendo kwa familia."; }
+  else if(s.includes("kazi nzito")){ j = "<b>MADA 16: KAZI NZITO NA KUPUMZIKA</b><br>Usibebe vitu vizito, usilime muda mrefu, lala saa 8. Baba na familia wasaidie kazi.<br><br>Hitimisho: Kupumzika sio uvivu, ni dawa."; }
+  else if(s.includes("baba")){ j = "<b>MADA 17: BABA KUSHIRIKI</b><br>Baba amshike mtoto, ambadilishe nguo, apeleke mama kliniki, atoe pesa za lishe, amsikilize mama.<br><br>Hitimisho: Mtoto anayelelewa na wazazi wote anakua na furaha."; }
+  else if(s.includes("analia") || s.includes("kulia")){ j = "<b>MADA 18: MTOTO ANALIA SANA USIKU</b><br>Chanzo: Njaa, gesi tumboni, pampers imejaa, baridi au joto, homa.<br><br>Cha kufanya: Mnyonyeshe, mshike wima atoe gesi, angalia pampers.<br><br>Hospitali: Analia bila kukoma masaa 3, moto sana, hanyonyi."; }
+  else if(s.includes("meno")){ j = "<b>MADA 19: MENO YA MTOTO</b><br>Huanza kuota miezi 6. Dalili: Kutoa mate, kuma vidole, homa kidogo.<br><br>Cha kufanya: Mpe kitu safi cha kutafuna, safisha ufizi.<br><br>Hitimisho: Meno kuota sio ugonjwa."; }
+  else if(s.includes("kucheza")){ j = "<b>MADA 20: KUCHEZA NA MTOTO</b><br>Ongea na mtoto kila siku, mpe vitu salama vya kuchezea, mimbie nyimbo, msifu.<br><br>Hitimisho: Akili ya mtoto inakua kwa kucheza."; }
+  else if(s.includes("maji")){ j = "<b>MADA 21: USAFI WA MAJI NA VYOO</b><br>Chemsha maji, funika vyombo, tumia choo, nawa mikono na sabuni baada ya choo na kabla ya kula.<br><br>Hitimisho: Maji safi = familia yenye afya."; }
+  else if(s.includes("ngozi")){ j = "<b>MADA 22: MAGONJWA YA NGOZI</b><br>Osha mtoto na maji safi, vaa nguo safi za kupumua, usimuweke mafuta mengi.<br><br>Hospitali: Vidonda vinatoa usaha, mwili mzima vipele na homa."; }
+  else if(s.includes("upasuaji")){ j = "<b>MADA 23: KUJIFUNGUA KWA UPASUAJI</b><br>Kaa hospitali hadi daktari akuruhusu, usibebe vitu vizito wiki 6, kula vyakula vya damu, safisha kidonda.<br><br>Hospitali: Kidonda kinatoa usaha, kinanuka, homa kali.<br><br>Hitimisho: Upasuaji sio kushindwa, ni kuokoa maisha."; }
+  else if(s.includes("mawazo") || s.includes("msongo")){ j = "<b>MADA 24: MAMA MWENYE MAWAZO NA MSONGO</b><br>Dalili: Anahisi huzuni, analia sana, hapati usingizi, hataki mtoto.<br><br>Cha kufanya: Msikilize, usimcheke, msaidie kazi, mruhusu apumzike.<br><br>Hospitali: Anataka kujidhuru au kumdhuru mtoto.<br><br>Hitimisho: Mawazo ni ugonjwa kama homa, unatibika."; }
+  else if(s.includes("maambukizi") && s.includes("ujauzito")){ j = "<b>MADA 25: MAAMBUKIZI - WAKATI WA UJAUZITO</b><br>Mifano: VVU, Kaswende, Hepatitis B, Malaria. Mama anaweza kumpa mtoto tumboni.<br><br>Cha kufanya: Pima VVU na kaswende kliniki mapema, kunywa dawa zote.<br><br>Hitimisho: Kupima mapema kunaokoa mtoto."; }
+  else if(s.includes("maambukizi") && s.includes("kujifungua")){ j = "<b>MADA 26: MAAMBUKIZI - WAKATI WA KUJIFUNGUA</b><br>Mtoto anaweza kupata maambukizi akipita njia ya uzazi.<br><br>Cha kufanya: Jifungulie hospitali, usijifungulie nyumbani kama una maambukizi.<br><br>Hitimisho: Kujifungua hospitali ni kinga."; }
+  else if(s.includes("maambukizi") && s.includes("kunyonyesha")){ j = "<b>MADA 27: MAAMBUKIZI - WAKATI WA KUNYONYESHA</b><br>Baadhi ya maambukizi yanaweza kupita kwa maziwa.<br><br>Cha kufanya: Kama una VVU, kunywa dawa kila siku, mnyonyeshe tu miezi 6, usimpe maji wala uji.<br><br>Hitimisho: Dawa za mama ni kinga ya mtoto."; }
+  else if(s.includes("kufariki") || s.includes("kufa")){ j = "<b>MADA 28: SABABU ZA MTOTO KUFARIKI BAADA YA KUZALIWA</b><br>Sababu: Kukosa pumzi wakati wa kuzaliwa, kuzaliwa na uzito mdogo, baridi kali, maambukizi, kukosa maziwa ya kwanza, kuchelewa hospitali.<br><br>Cha kufanya: Jifungulie hospitali, mweke mtoto kifua kwa kifua apate joto, mnyonyeshe saa 1 baada ya kuzaliwa.<br><br>Hitimisho: Vifo vingi vinazuiika."; }
+  else if(s.includes("wadau") || s.includes("utawala")){ j = "<b>MADA 29: MUUNDO WA UTAWALA NA WADAU</b><br>Serikali: Hospitali, dawa, wahudumu<br>Wazazi: Pesa, usafiri<br>Viongozi wa Dini na Wazee: Elimu, kupinga mila hatari<br>Walimu: Elimu kwa vijana<br>Wahudumu wa Afya: Kliniki, chanjo<br>Baba: Pesa, maamuzi<br><br>Hitimisho: Kijiji kizima kikisimama, mama hawezi kufa."; }
+  else if(s.includes("unyanyapaa")){ j = "<b>MADA 30: UNYANYAPAA</b><br>Kumnyanyasa mama kwa sababu ana VVU, ana ulemavu, ni kijana, amefanyiwa upasuaji.<br><br>Cha kufanya: Usimcheke, usimtenge, msikilize, mpe moyo, msaidie kama mama mwingine.<br><br>Hitimisho: Kila mama anastahili heshima, sio unyanyapaa."; }
+  else if(s.includes("cancer") || s.includes("kansa")){ j = "<b>MADA 31: CANCER KWA MAMA</b><br>Cancer ya Matiti na Mlango wa Kizazi inatibika ikigundulika mapema.<br><br>Dalili Matiti: Kijimbe, titi kubadilika umbo, chuchu kutoa maji yenye damu.<br>Dalili Mlango: Damu baada ya tendo, maumivu ya kiuno.<br><br>Cha kufanya: Jichunguze matiti kila mwezi, pima mlango wa kizazi kila mwaka. Kunyonyesha kunapunguza hatari.<br><br>Hospitali: Kijimbe kigumu kisichosogea."; }
+  else if(s.includes("ukatili")){ j = "<b>MADA 32: UKATILI WA KIJINSIA</b><br>Maana: Kupigwa, kutukanwa, kulazimishwa, kunyimwa pesa, kutopewa ruhusa ya hospitali kwa sababu ya jinsia.<br><br>Cha kufanya: Sio kosa lako mama. Ongea na mtu unayemwamini, nenda kituo cha afya au polisi.<br><br>Hitimisho: Hakuna sababu ya kupigwa. Unastahili amani."; }
+  else if(s.includes("tendo") || s.includes("ndoa") || s.includes("mume")){ j = "<b>MADA 33: TENDO LA NDOA - KABLA NA BAADA YA KUJIFUNGUA</b><br>KABLA: Kama mimba haina shida unaweza kuendelea hadi wiki za mwisho, lakini kama daktari amekataza kwa sababu ya damu au maji kupasuka - simamisha.<br><br>BAADA: Subiri angalau wiki 6 hadi daktari akuruhusu, damu imesimama na kidonda kimepona. Baada ya upasuaji wiki 6-8. Tumia kinga na uzazi wa mpango.<br><br>Hitimisho: Muda wa kupona ni dawa. Ongea na mumewe kwa upendo."; }
+  else if(s.includes("kadi")){ j = "<b>MADA 34: KADI MOJA - WAZO LAKO MHESHIMIWA</b><br>Kadi moja inayojumlisha: NIDA + Benki inayofanya kazi ATM zote + Mpiga Kura + Passport ya kusafiri ndani na nje.<br><br>Faida: Hubebi kadi nyingi, pesa salama, kupiga kura rahisi, kusafiri rahisi.<br><br>Hitimisho: Kadi moja = maisha rahisi."; }
+  else if(s.includes("vijana")){ j = "<b>MADA 35: ELIMU KWA VIJANA</b><br>Vijana wanahitaji elimu kabla hawajapata mimba. Fundisha vijana kujitunza, ongea nao bila kuwafokea, wapeleke kliniki.<br><br>Hitimisho: Elimu mapema inaokoa maisha ya vijana."; }
+  else if(s.includes("kupoteza")){ j = "<b>MADA 36: MSAADA KWA FAMILIA ILIYOPOTEZA MTOTO</b><br>Kupoteza mtoto ni maumivu makubwa. Wape pole, usiwaambie 'mtapata mwingine'. Wasikilize, wasaidie kazi, wapeleke kwa mshauri.<br><br>Hitimisho: Pole na upendo ndiyo dawa."; }
+  else if(s.includes("vifaa")){ j = "<b>MADA 37: VIFAA VYA DHARURA NYUMBANI</b><br>Kila nyumba iwe na: ORS, Maji safi, Sabuni, Chandarua, Pedi, Vitambaa safi, Namba ya hospitali na dereva, Pesa za dharura.<br><br>Hitimisho: Nyumba iliyoandaliwa haiogopi dharura."; }
+  else if(s.includes("mkunga")){ j = "<b>MADA 38: MKUNGA WA JADI</b><br>Mkunga amsaidie mama kwenda hospitali, sio kujifungulia nyumbani. Mganga asimpe mama dawa za hatari wakati wa mimba.<br><br>Hitimisho: Mila na sayansi zikishirikiana, mama anaokoka."; }
+  else if(s.includes("haki")){ j = "<b>MADA 39: HAKI ZA MAMA</b><br>Haki ya huduma bora hospitali, haki ya kuamua kuhusu mwili wake, haki ya kutonyanyapaliwa, haki ya elimu na pesa.<br><br>Hitimisho: Mama mwenye haki ni mama mwenye afya."; }
+  else if(s.includes("hitimisho") || s.includes("kangaroo")){ j = "<b>MADA 40: HITIMISHO LA JUMLA</b><br>Tumejifunza mada 40 ili kuokoa mama na mtoto. Kangaroo - mweke mtoto kifua kwa kifua apate joto.<br><br>Hitimisho: Tanzania inaweza kuwa na mama 0 wanaofariki kama tukifundishana mapema. Wewe ni sehemu ya suluhisho."; }
+  else if(s.includes("maambukizi")){ j = "<b>MAAMBUKIZI MAMA KWENDA MTOTO - HATUA 3:</b><br>1. Wakati wa ujauzito<br>2. Wakati wa kujifungua<br>3. Wakati wa kunyonyesha<br><br>Cha kufanya: Pima VVU kliniki, kunywa dawa kila siku, jifungulie hospitali."; }
+  else { j = "Mama, swali lako ni muhimu. Bonyeza mada yoyote kati ya 40 hapo juu, au andika: Chanjo, Kunyonyesha, Mimba, Lishe, Maambukizi, Homa, Kuhara, Dalili za hatari kwa mama. Kama ni dharura - damu, homa kali, mtoto hanyonyi - nenda hospitali SASA HIVI."; }
 
-  // 4. KUNYONYESHA + DALILI ZA HATARI KWA MTOTO
-  else if(q.includes("dalili za hatari") && q.includes("mtoto") || q.includes("hatari kwa mtoto") || q.includes("mtoto mchanga") && q.includes("hatari")){
-    reply="⚠️ DALILI ZA HATARI KWA MTOTO MCHANGA - NENDA HOSPITALI HARAKA:\n\n• Hanyonyi kabisa au ameacha kunyonya ghafla\n• Anapumua haraka sana (zaidi ya mara 60 kwa dakika) au anashindwa kupumua, kifua kinazama ndani\n• Ana joto kali au anapoa sana, mikono na miguu baridi\n• Anatetemeka, degedege, au mwili unakakamaa\n• Anakuwa manjano sana machoni na mwilini, hasa siku za kwanza\n• Kitovu kinatoa usaha, kinavimba au kinanuka\n• Anaharisha damu au anatapika kila kitu anachonyonya\n• Analia sana bila kukoma au amenyamaza kabisa na haichezi\n• Ngozi yake inakuwa mweusi, mweupe au buluu\n• Hakojoi au hajisaidii kabisa siku nzima\n\n👉 MTOTO MCHANGA HASUBIRI KESHO. Ukiona mojawapo, nenda hospitali SASA HIVI, hata usiku.";
-  }
-  else if(q.includes("kunyonyesha") || q.includes("mnyonyeshe") || q.includes("kumnyonyesha")){
-    reply="🤱 NAMNA YA KUMNYONYESHA MTOTO MCHANGA SAHIHI:\n\n1. ANZA HARAKA:\n• Mnyonyeshe ndani ya saa 1 baada ya kuzaliwa. Maziwa ya kwanza ya manjano (kolostramu) ni chanjo ya kwanza ya mtoto, usimtupie.\n\n2. MSHIKO SAHIHI:\n• Keti vizuri, shika mtoto tumbo kwa tumbo na wewe.\n• Kichwa chake na mwili wake viwe kwenye mstari mmoja.\n• Mlete mtoto karibu na ziwa, usilete ziwa kwa mtoto.\n• Hakikisha anashika si chuchu tu, bali na sehemu kubwa ya giza la ziwa. Midomo yake iwe imepanuka.\n\n3. MARA NGAPI:\n• Mnyonyeshe kila anapotaka, mara 8-12 kwa siku, hata usiku. Usimuwekee ratiba.\n• Kila ziwa dakika 10-15 au hadi ashibe.\n\n4. MAZIWA YA MAMA TU:\n• Miezi 6 ya kwanza: Maziwa ya mama TU. Hakuna maji, hakuna uji, hakuna chai, hakuna dawa za kienyeji.\n• Baada ya miezi 6: Endelea kunyonyesha hadi miaka 2, ukimpa na chakula kingine.\n\n5. BAADA YA KUNYONYA:\n• Mweke begani, mpapase mgongo taratibu ili atoe hewa.\n\n⚠️ MTOTO HANYONYI VIZURI KAMA: Analia sana, hajakojoa mara 6 kwa siku, hajapata uzito, chuchu zako zinapasuka. Nenda kliniki.";
-  }
-
-  // 5. DALILI ZA HATARI BAADA YA KUJIFUNGUA
-  else if(q.includes("baada ya kujifungua") || q.includes("baada ya mama kujifungua") || q.includes("kujifungua") && q.includes("hatari")){
-    reply="⚠️ DALILI ZA HATARI BAADA YA MAMA KUJIFUNGUA:\n\n• Kutokwa damu nyingi ukeni - pedi 2-3 kujaa ndani ya saa 1, au damu yenye mabonge makubwa\n• Homa kali, kutetemeka na baridi - inaweza kuwa maambukizi\n• Maumivu makali ya kichwa, kizunguzungu, kuona vitu hafifu, kuzirai - inaweza kuwa shinikizo la damu\n• Maumivu makali ya tumbo ambayo hayaishi\n• Sehemu ya kushona kuvimba, kutoa usaha, harufu mbaya au kufunguka\n• Miguu kuvimba sana ghafla na kupumua kwa shida, maumivu ya kifua\n• Maziwa kuvimba sana, kuwa mekundu na kuuma sana na homa\n• Kutoa damu yenye harufu mbaya sana ukeni\n• Mama kuhisi huzuni kali, kutaka kujidhuru, kutomjali mtoto\n\n👉 HIZI HAZISUBIRI KESHO. Nenda hospitali HARAKA au piga simu kituo cha afya. Kama mama anatokwa damu nyingi, mlaze chini, miguu juu, na mpeleke hospitali haraka.";
-  }
-
-  // 6. MIMBA
-  else if(q.includes("mimba") || q.includes("mjamzito") || q.includes("ujauzito")){
-    reply="🤰 MIMBA - KWA UFASAHA:\n\n1. DALILI ZA MIMBA:\n• Kukosa hedhi, kichefuchefu asubuhi, kutapika, matiti kuuma na kuvimba, uchovu, kukojoa mara kwa mara, kutamani vyakula fulani.\n\n2. NENDA KLINIKI MARA NGAPI?\n• Mara 8 wakati wa mimba. Anza mapema kabla ya miezi 3. Usisubiri tumbo likuwe kubwa.\n• Kliniki utapimwa: damu, shinikizo, VVU, Kaswende, uzito, na mtoto ataangaliwa.\n\n3. NINI USIFANYE WAKATI WA MIMBA?\n• Usinywe pombe, usivute sigara, usitumie dawa bila kuuliza daktari, usibebe mizigo mizito, usifanye kazi ngumu sana.\n\n4. NINI UFANYE?\n• Kula vizuri, kunywa maji safi mengi, lala kwenye chandarua, pumzika, fanya mazoezi mepesi kama kutembea.\n\n⚠️ NENDA HOSPITALI HARAKA KAMA: Unatokwa damu, una maumivu makali ya tumbo, kichwa kinauma sana, miguu imevimba ghafla, unaona hafifu, mtoto haachezi tumboni, unatokwa maji kabla ya wakati.";
-  }
-
-  // 7. LISHE
-  else if(q.includes("lishe")){
-    reply="🥗 LISHE - KWA UFASAHA:\n\n1. LISHE KWA MAMA MJAMZITO:\n• Kula mlo 3 na vitafunwa 2 kwa siku.\n• Mboga za majani (mchicha, matembele), maharage, kunde, mayai, nyama, samaki, dagaa.\n• Matunda: machungwa, ndizi, embe, papai.\n• Kunywa maji safi mengi ya kuchemsha.\n• Kunywa dawa za kuongeza damu (iron) kama daktari alivyokupa.\n\n2. LISHE KWA MAMA ANAYENYONYESHA:\n• Kula zaidi kuliko kawaida, kwa sababu unamtengenezea mtoto maziwa.\n• Kula vyakula vyenye protini na mboga nyingi, kunywa maji mengi, uji, supu.\n• Usile vyakula vichafu, usinywe pombe.\n\n3. LISHE KWA MTOTO BAADA YA MIEZI 6:\n• Endelea kumnyonyesha + mpe chakula kingine.\n• Uji wa lishe (unga wa mahindi + karanga + dagaa), viazi, ndizi, mboga zilizopondwa, mayai, samaki.\n• Mpe kidogo kidogo, mara 3-4 kwa siku, ongeza kadri anavyokua.\n• Usimpe pilipili kali, soda, biskuti nyingi, au chakula kigumu sana.";
-  }
-
-  // 8. UZAZI WA MPANGO
-  else if(q.includes("uzazi wa mpango") || q.includes("mpango")){
-    reply="👨‍👩‍👧 UZAZI WA MPANGO - KWA UFASAHA:\n\n• Ni njia ya kupanga muda wa kupata watoto ili mama na mtoto wawe salama na familia ipate maendeleo.\n\nNJIA ZAKE:\n• Sindano: Kila miezi 3, kliniki.\n• Vidonge: Kila siku, usisahau.\n• Kipandikizi (Implant): Mkono, inakaa miaka 3-5.\n• Kitanzi (IUD): Ndani ya mfuko wa uzazi, inakaa miaka 5-10.\n• Kondomu: Inazuia mimba na magonjwa ya zinaa.\n• Kufunga (wasiwasi): Kwa wale waliomaliza kuzaa.\n\n• Nenda kliniki, muuguzi atakuchagulia inayokufaa kulingana na afya yako, umri na mipango yako.\n• Baada ya kujifungua, unaweza kuanza uzazi wa mpango baada ya wiki 6, lakini kondomu unaweza kutumia muda wowote.\n• Uzazi wa mpango haukufanyi tasa. Ukiacha, unaweza kupata mimba tena.";
-  }
-
-  // 9. HOMA NA KUHARA
-  else if(q.includes("homa") || q.includes("joto")){
-    reply="🌡️ HOMA KWA MTOTO - CHA KUFANYA:\n\n• Mpime joto. Kama ni juu, mvike nguo nyepesi, usimfunike sana.\n• Mnyonyeshe maziwa / maji mara kwa mara ili asipungukiwe na maji.\n• Mweke sehemu yenye hewa safi.\n• Usimpe dawa bila kuuliza daktari au mfamasia.\n\n⚠️ NENDA HOSPITALI HARAKA KAMA: Homa ni kali, ana degedege, hanyonyi, anapumua kwa shida, ana madoa mwilini, au homa haiendi siku 2.";
-  }
-  else if(q.includes("kuhara") || q.includes("harisha") || q.includes("tumbo")){
-    reply="💧 KUHARA KWA MTOTO - CHA KUFANYA:\n\n• Mpe maji safi na ORS mara kwa mara, kidogo kidogo, ili asipungukiwe na maji. ORS inapatikana duka la dawa na kliniki.\n• Endelea kumnyonyesha, usimnyime maziwa.\n• Mpe uji au chakula laini kama ndizi, wali.\n• Osha mikono yako na vyombo vyake vizuri, kunywa maji safi.\n\n⚠️ NENDA HOSPITALI HARAKA KAMA: Anaharisha damu, anatapika sana kila kitu, macho yamezama, mdomo umekauka, hanyonyi, au hakojoi.";
-  }
-
-  // 10. MALARIA NA UTI
-  else if(q.includes("malaria")){
-    reply="🦟 MALARIA WAKATI WA MIMBA:\n\n• Mama mjamzito anapata malaria kirahisi na ni hatari kwake na kwa mtoto - inaweza kusababisha mimba kutoka, mtoto kuzaliwa njiti au mwenye uzito mdogo.\n• Dalili: Homa, kutetemeka, baridi, kichwa kuuma, kutapika, uchovu.\n• Kinga: Lala kwenye chandarua kilichowekwa dawa KILA SIKU, hata mchana. Nenda kliniki ukipewa dawa ya kinga ya malaria wakati wa mimba.\n• Ukiwa na homa wakati wa mimba - USIJITIBU nyumbani. Nenda kliniki SIKU HIYO HIYO kupimwa malaria.\n• Mtoto akipata homa - nenda kliniki haraka, malaria kwa mtoto mdogo ni hatari sana.";
-  }
-  else if(q.includes("mkojo") || q.includes("uti") || q.includes("kojoa")){
-    reply="💧 MAAMBUKIZI YA MKOJO (UTI) WAKATI WA MIMBA:\n\n• Dalili: Kukojoa mara kwa mara kidogo kidogo, kuchoma au maumivu wakati wa kukojoa, mkojo wenye harufu mbaya au wenye damu, maumivu chini ya tumbo au mgongoni.\n• Sababu: Vijidudu kuingia kwenye njia ya mkojo.\n• Kinga: Kunywa maji safi mengi, usivumilie mkojo, kojoa baada ya haja, osha sehemu za siri kwa maji safi, usitumie sabuni kali ukeni.\n• TIBA: Nenda kliniki, utapewa dawa. Maliza dozi yote, hata ukijisikia vizuri. Usijitibu na dawa za dukani.\n• Kama haikutibiwa, inaweza kusababisha mtoto kuzaliwa kabla ya wakati.";
-  }
-
-  // 11. MAANDALIZI YA KUJIFUNGUA
-  else if(q.includes("maandalizi") || q.includes("begi") || q.includes("kujiandaa")){
-    reply="🎒 MAANDALIZI YA KUJIFUNGUA - KWA MAMA MJAMZITO:\n\n1. BEGI LA MAMA - Andaa kuanzia mwezi wa 8:\n• Kanga 2-3, nguo za kubadilisha, pedi nyingi, sabuni, leso, taulo, mswaki.\n• Kitambulisho, kadi ya kliniki, pesa ya dharura.\n\n2. BEGI LA MTOTO:\n• Nguo za mtoto 2-3, kofia, soksi, kanga ya kumfunika, nepi.\n\n3. USAFIRI NA PESA:\n• Weka akiba ya pesa ya usafiri na hospitali.\n• Jua utatumia gari gani usiku - boda, gari la jirani? Weka namba yake.\n\n4. MTU WA KUKUSAIDIA:\n• Chagua mtu wa kukusindikiza hospitali na mtu wa kubaki na watoto nyumbani.\n\n5. HOSPITALI:\n• Jua hospitali utakayojifungulia na namba yake. Tembelea mapema ujue iko wapi.\n\n⚠️ Ukianza kutokwa damu, maji yakatoka kabla ya wakati, au maumivu makali - nenda hospitali SASA, usisubiri begi likae tayari.";
-  }
-
-  // 12. UZAZI SALAMA
-  else if(q.includes("uzazi salama")){
-    reply="🤰 UZAZI SALAMA NI NINI? - KWA UFASAHA:\n\n• Ni kujifungua HOSPITALI au KITUO CHA AFYA, mbele ya mkunga au daktari, SI NYUMBANI, SI KWA MGANGA WA KIENYEJI.\n• Ni kwenda kliniki mara 8 wakati wa mimba.\n• Ni kupata chanjo na vipimo wakati wa mimba - VVU, Kaswende, damu, shinikizo.\n• Ni kuwa na mpango wa usafiri na pesa ya dharura kabla ya siku ya kujifungua.\n• Ni mama kupata huduma baada ya kujifungua na mtoto kupata chanjo na vipimo.\n• Ni familia kujua dalili za hatari na kwenda hospitali haraka zikionekana.\n\n👉 Uzazi salama unaokoa maisha mawili: ya mama na ya mtoto.";
-  }
-  else if(q.includes("uzazi")){
-    reply="👨‍👩‍👧 UZAZI:\n\nNiulize maalum:\n• Andika: 'uzazi salama ni nini'\n• Andika: 'uzazi wa mpango'";
-  }
-  else if(q.includes("hatari")){
-    reply="⚠️ DALILI ZA HATARI - NIULIZE MAALUM:\n\n• Andika: 'dalili za hatari baada ya mama kujifungua'\n• Andika: 'dalili za hatari kwa mtoto mchanga'\n• Andika: 'dalili za hatari wakati wa mimba'";
-  }
-  else if(q.includes("salamu") || q.includes("habari") || q.includes("mambo")){
-    reply="Karibu sana! Mimi ni MamaCare. Niulize kati ya hivi 12: chanjo, kangaroo, maambukizi, kunyonyesha, dalili za hatari baada ya kujifungua, mimba, lishe, uzazi wa mpango, homa na kuhara, malaria, maandalizi ya kujifungua, uzazi salama.";
-  }
-  else{
-    reply="Samahani, sijaelewa vizuri. Jaribu kuandika moja ya hivi:\nchanjo, kangaroo, maambukizi wakati wa ujauzito, maambukizi wakati wa kujifungua, maambukizi wakati wa kunyonyesha, kunyonyesha, dalili za hatari kwa mtoto mchanga, dalili za hatari baada ya mama kujifungua, mimba, lishe, uzazi wa mpango, homa, kuhara, malaria, maandalizi ya kujifungua, uzazi salama.";
-  }
-
-  msgs.innerHTML+='<div class="msg bot">'+reply+'</div>';
-  input.value="";
+  chat.innerHTML += '<div class="card"><b>Wewe:</b> ' + s + '</div><div class="card jibu"><b>Mama Salama na Mtoto AI:</b><br><br>' + j + '</div>';
+  document.getElementById('swali').value = "";
 }
 </script>
 </body>
