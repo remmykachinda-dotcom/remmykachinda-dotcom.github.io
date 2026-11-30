@@ -1,69 +1,38 @@
 <!DOCTYPE html>
-<html lang="sw">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mama Salama na Mtoto AI</title>
 <style>
-body{font-family:Arial;background:#fff0f5;margin:0;padding:12px;text-align:center}
-.logo{font-size:26px;font-weight:bold;color:#e91e63}
-.card{background:white;border-radius:15px;padding:16px;margin:10px 0;text-align:left;line-height:1.7;font-size:16px;box-shadow:0 2px 8px #ddd}
+body{font-family:Arial;background:#fff0f5;padding:12px;text-align:center}
+.card{background:white;border-radius:15px;padding:15px;margin:10px 0;text-align:left}
 input{width:88%;padding:13px;border-radius:20px;border:1px solid #e91e63;font-size:16px}
-button{background:#e91e63;color:white;padding:13px 30px;border:none;border-radius:20px;margin-top:10px;font-size:17px;font-weight:bold}
-.jibu{background:#f1f8e9;border-left:5px solid #2e7d32}
-.badge{background:#e91e63;color:white;padding:7px 11px;border-radius:20px;font-size:13px;display:inline-block;margin:3px}
-h3{color:#e91e63}
-.sehemu{background:#fff3e0;padding:10px;border-radius:10px;margin:8px 0}
-.hatari{background:#ffebee;padding:10px;border-radius:10px;border:1px solid red;margin:8px 0}
+button{background:#e91e63;color:white;padding:13px 30px;border:none;border-radius:20px;margin-top:10px;font-size:17px}
+.jibu{background:#e8f5e9;border-left:5px solid green}
 </style>
 </head>
 <body>
-<div class="logo">💗 Mama Salama na Mtoto AI</div>
-<p>Karibu Mama, bonyeza mada au andika swali. Mada 40 zote zinafanya kazi sasa.</p>
-
-<div id="vifungo" class="card"><b>Bonyeza mada yoyote:</b><br><br></div>
+<h2 style="color:#e91e63">💗 Mama Salama na Mtoto AI</h2>
+<p>Jaribu: andika chanjo, mkunga, cancer, tendo</p>
 <div id="chat"></div>
 <input id="swali" placeholder="Andika swali hapa..."><br>
-<button onclick="tumaJibu()">Tuma</button>
-<p style="font-size:12px;color:grey">Mama Salama na Mtoto AI sio daktari. Dalili za hatari - nenda hospitali haraka.<br><br>Imetengenezwa na Mheshimiwa Remmy Kachinda</p>
-
+<button onclick="tuma()">Tuma</button>
+<p style="font-size:12px">Imetengenezwa na Mheshimiwa Remmy Kachinda</p>
 <script>
-// KAMUSI YA MADA 40 - KILA MOJA INA JIBU KAMILI
-var MAJIBU = {
-"chanjo": "<h3>MADA 9: CHANJO</h3><div class='sehemu'><b>1. MAANA:</b><br>Chanjo ni sindano au tone anayopewa mtoto ili mwili wake ujifunze kupambana na ugonjwa kabla haujamdhuru. Kama askari anayejifunza vita kabla adui hajaja.</div><div class='sehemu'><b>2. DALILI BAADA YA CHANJO:</b><br>• Homa kidogo - ni kawaida<br>• Sehemu ya chanjo kuvimba kidogo<br>• Kulala sana siku moja</div><div class='sehemu'><b>3. SABABU:</b><br>Mwili wa mtoto bado mdogo, haujawahi kukutana na ugonjwa. Chanjo inamfundisha bila kumfanya augue sana.</div><div class='sehemu'><b>4. CHA KUFANYA:</b><br>1. Nenda kliniki kwa ratiba ya kadi<br>2. Beba kadi kila mara<br>3. Mpe maziwa mengi baada ya chanjo<br>4. Futa mwili na kitambaa cha maji ya uvuguvugu kama ana homa kidogo<br>5. Usikose hata chanjo moja</div><div class='hatari'><b>5. 🚨 HOSPITALI:</b><br>• Homa kali zaidi ya siku 2<br>• Sehemu ya chanjo inatoa usaha<br>• Mtoto anatetemeka</div><div class='sehemu'><b>6. MFANO:</b><br>Mama Asha alimpeleka mwanawe chanjo zote, hakulazwa. Jirani yake hakumpeleka, mtoto alipata surua akalazwa wiki 2.</div><b>7. HITIMISHO:</b><br>Chanjo ni haki ya kila mtoto, ni bure kliniki za Serikali.",
-
-"mkunga": "<h3>MADA 38: MKUNGA WA JADI</h3><div class='sehemu'><b>1. MAANA:</b><br>Mkunga wa jadi ni mama mkubwa wa kijiji anayesaidia wamama kujifungua nyumbani kwa kutumia uzoefu wa zamani. Ana nia njema, lakini hana vifaa vya hospitali.</div><div class='sehemu'><b>2. DALILI YA HATARI AKISAIDIA:</b><br>• Mama anatoka damu nyingi - mkunga hana damu ya kuongeza<br>• Mtoto hakai vizuri - mkunga hawezi kufanya upasuaji<br>• Kitovu kinatoa usaha - kwa sababu alitumia wembe chafu</div><div class='sehemu'><b>3. SABABU YA SHIDA:</b><br>• Hakuna glovu, hakuna dawa za kuzuia damu, hakuna mashine ya kumsaidia mtoto kupumua<br>• Mila zingine za hatari - kumpa mama dawa za miti wakati wa uchungu</div><div class='sehemu'><b>4. CHA KUFANYA - JUKUMU JIPYA LA MKUNGA:</b><br>1. Mkunga amsaidie mama kwenda hospitali mapema, sio kujifungulia nyumbani<br>2. Amfundishe mama kunyonyesha na usafi<br>3. Amtembelee mama baada ya kujifungua nyumbani<br>4. Akiona dalili za hatari, ampigie gari mara moja<br>5. Asimpe mama dawa za miti wakati wa mimba bila daktari</div><div class='hatari'><b>5. 🚨 HOSPITALI:</b><br>• Damu inatoka sana nyumbani<br>• Mtoto hasogei<br>• Mama anapata kifafa</div><div class='sehemu'><b>6. MFANO:</b><br>Bibi Mwajuma alikuwa mkunga wa kijiji. Zamani alijifungulisha wamama nyumbani, wamama 2 walifariki. Baada ya kufundishwa, sasa kazi yake ni kuwapeleka wamama hospitali. Kijiji chake sasa hakuna mama anayefariki.</div><b>7. HITIMISHO:</b><br>Mila na sayansi zikishirikiana, mama anaokoka. Mkunga ni shujaa akimpeleka mama hospitali.",
-
-"kunyonyesha": "<h3>MADA 1: KUNYONYESHA - MIKAO 4</h3><div class='sehemu'><b>1. MAANA:</b><br>Kumpa mtoto maziwa ya mama tu miezi 6. Maziwa ya mama yana maji, chakula, dawa na upendo.</div><div class='sehemu'><b>2. ISHARA SAHIHI:</b><br>• Mdomo umefunguka mkubwa, ameshika sehemu kubwa ya giza<br>• Unasikia anameza, mama haumwi<br><br>ISHARA MBAYA: Chuchu zinauma, zinapasuka, mtoto analia baada ya kunyonya</div><div class='sehemu'><b>3. SABABU YA KUSHINDWA:</b><br>Kukaa vibaya, kumshikilia mtoto mbali na kifua, kutonyonyesha usiku.</div><div class='sehemu'><b>4. MIKAO 4:</b><br><b>1. Kifua kwa kifua:</b> Tumbo kwa tumbo, kichwa juu.<br><b>2. Kulala ubavu:</b> Mama na mtoto wamelala ubavu, mzuri usiku.<br><b>3. Chini ya kwapa (Football):</b> Mtoto chini ya kwapa kama mpira, mzuri baada ya upasuaji.<br><b>4. Kukaa wima:</b> Mtoto amekaa wima, mzuri kama ana gesi.</div><div class='hatari'><b>5. 🚨 HOSPITALI:</b><br>• Chuchu zimepasuka na usaha<br>• Titi gumu, linauma na una homa</div><div class='sehemu'><b>6. MFANO:</b><br>Mama Neema alikuwa analia kila akimnyonyesha kwa sababu chuchu ziliuma. Baada ya kufundishwa mkao wa kifua kwa kifua, maumivu yalipotea siku hiyo hiyo.</div><b>7. HITIMISHO:</b><br>Maziwa yako yanatosha. Nyonyesha kila saa 2-3, hata usiku.",
-
-"maziwa": "MADA 2: MAZIWA HAYATOKI<br><b>Maana:</b> Maziwa hayatoki kwa sababu mama hanyonyeshi mara nyingi, ana mawazo, anakunywa maji kidogo.<br><b>Cha kufanya:</b> 1. Nyonyesha kila saa 2-3 hata usiku. 2. Kunywa maji lita 3. 3. Kula uji wa uwele, dagaa, mchicha, karanga. 4. Pumzika.<br><b>Hospitali:</b> Mtoto hapati mkojo mara 6 kwa siku.<br><b>Hitimisho:</b> Ukizidi kunyonyesha, maziwa yanazidi.",
-
-"uji": "<h3>MADA 3: UJI WA LISHE - VIPIMO</h3><div class='sehemu'><b>1. MAANA:</b><br>Uji uliochanganywa na vyakula vingi - sio uji wa mahindi tu.</div><div class='sehemu'><b>2. VIPIMO:</b><br>Mahindi 2 vikombe + Mtama 1 + Soya 0.5 + Karanga 0.5. Saga pamoja.</div><div class='sehemu'><b>3. KUPIKA:</b><br>Vijiko 3 vya unga + kikombe 1 maji + kijiko 1 mafuta. Pika vizuri.</div><div class='sehemu'><b>4. KUMPA:</b><br>Mara 3-4 kwa siku baada ya miezi 6. Ongeza yai, dagaa, mchicha.</div><div class='hatari'><b>5. HOSPITALI:</b> Miguu imevimba, hawezi kula.</div><b>6. HITIMISHO:</b> Uji wa nyumbani ni dawa na chakula.",
-
-"mpango": "MADA 4: MPANGO WA KUJIFUNGUA<br><b>Vifaa vya Mama:</b> Kanga 4, Taulo 2, Pedi 1 pakti, Sabuni, Chupi 3, Kadi ya kliniki, Pesa, Namba ya dereva.<br><b>Vifaa vya Mtoto:</b> Nguo 3, Shuka 2, Soksi na kofia, Pampers, Mafuta.<br><b>Vifaa vya Baba:</b> Pesa, Simu yenye chaji, Namba ya hospitali.<br><b>Hitimisho:</b> Mama aliyejiandaa hajapata shida usiku wa manane.",
-
-"mama hatari": "MADA 5: DALILI ZA HATARI KWA MAMA MJAMZITO<br><b>Dalili:</b> Damu nyingi inatoka, kichwa kikali + macho yanaona weusi, miguu na uso kuvimba sana, homa kali, mtoto hasogei, kutapika sana.<br><b>Cha kufanya:</b> Mwambie mumewe mara moja, chukua kadi na pesa, nenda hospitali sasa hivi.<br><b>Hitimisho:</b> Kufika mapema kunaokoa maisha mawili.",
-
-"mtoto hatari": "MADA 6: DALILI ZA HATARI KWA MTOTO<br><b>Dalili:</b> Hanyonyi kabisa, mwili baridi au moto sana, anapumua kwa shida, ngozi njano sana, kitovu kinatoa usaha, anatetemeka.<br><b>Hospitali SASA HIVI:</b> Usimpe dawa nyumbani.",
-
-"usafi": "MADA 7: USAFI<br>Mama oga kila siku, badilisha pedi kila saa 4. Mtoto osha na maji ya uvuguvugu. Nawa mikono kabla ya kumshika mtoto.<br><b>Hospitali:</b> Sehemu ya uzazi inanuka na usaha, mama ana homa.",
-
-"kitovu": "MADA 8: KITOVU<br><b>Cha kufanya:</b> Kiacha kiwe kavu na wazi. Usiweke mafuta, majivu, dawa ya kienyeji.<br><b>Hospitali:</b> Kinatoa usaha, kinanuka, ngozi karibu imekuwa nyekundu na moto.<br><b>Hitimisho:</b> Kitovu kikavu huanguka chenyewe siku 5-15.",
-
-"kuhara": "MADA 10: KUHARA<br><b>Maana:</b> Kinyesi cha maji mara 3+. Hatari ni maji kuisha mwilini.<br><b>Cha kufanya:</b> Tengeneza ORS: Lita 1 maji safi + kijiko 1 sukari + nusu kijiko chumvi. Mpe kidogo kidogo kila baada ya kuhara. Endelea kumnyonyesha.<br><b>Hospitali:</b> Macho yameingia ndani, damu kwenye kinyesi.",
-
-"homa": "MADA 11: HOMA NA MALARIA<br><b>Cha kufanya:</b> Mpe maji mengi, futa mwili na kitambaa cha maji ya uvuguvugu, lala kwenye chandarua kila siku.<br><b>Hospitali:</b> Homa zaidi ya siku 2, anatetemeka, hanyonyi.",
-
-"damu": "MADA 12: UPUNGUFU WA DAMU<br><b>Cha kufanya:</b> Kula dagaa, samaki, nyama, mchicha, kunde. Kunywa dawa za damu za kliniki.<br><b>Hitimisho:</b> Damu ni nguvu ya mama.",
-
-"utapiamlo": "MADA 13: UTAPIAMLO<br><b>Dalili:</b> Nywele nyekundu, uvimbe miguuni, tumbo kubwa.<br><b>Cha kufanya:</b> Mpe vyakula 5 kwa siku, ongeza karanga, mayai, dagaa.<br><b>Hospitali:</b> Uvimbe miguuni, hawezi kula.",
-
-"mimba": "MADA 14: MLO WA MIMBA<br><b>Cha kufanya:</b> Kula mara 4-5 kwa siku. Ugali/Wali + Nyama/Dagaa/Mayai + Mchicha + Matunda. Kunywa maji lita 3. Kunywa dawa za damu.<br><b>Hitimisho:</b> Chakula cha mama ni chakula cha mtoto.",
-
-"uzazi": "MADA 15: UZAZI WA MPANGO<br>Kupanga watoto ili mama apumzike. Ongea na mumewe, nenda kliniki kuchagua njia - sindano, vidonge, kitanzi, kondomu.<br><b>Hitimisho:</b> Kupanga ni upendo.",
-
-"kazi": "MADA 16: KAZI NZITO<br>Usibebe vitu vizito, usilime muda mrefu, lala saa 8. Baba na familia wasaidie kazi.",
-
-"baba": "MADA 17: BABA KUSHIRIKI<br>Baba amshike mtoto, ambadilishe nguo, apeleke mama kliniki, atoe pesa za lishe, amsikilize mama.",
-
-"analia": "MADA 18: MTOTO
+function tuma(){
+var s=document.getElementById("swali").value.toLowerCase();
+var c=document.getElementById("chat");
+if(s==""){alert("Andika swali kwanza");return;}
+var j="";
+if(s.indexOf("chanjo")!==-1){j="CHANJO: Chanjo ni kinga. Nenda kliniki kwa ratiba ya kadi. Mpe maziwa mengi baada ya chanjo. Hospitali kama homa kali zaidi ya siku 2.";}
+else if(s.indexOf("mkunga")!==-1){j="MKUNGA WA JADI: Mkunga amsaidie mama kwenda hospitali, sio kujifungulia nyumbani. Asimpe dawa za miti wakati wa mimba. Akiona damu inatoka, ampigie gari mara moja.";}
+else if(s.indexOf("cancer")!==-1){j="CANCER: Jichunguze matiti kila mwezi. Pima mlango wa kizazi kila mwaka. Kijimbe kigumu kisichosogea - nenda hospitali mapema. Ikigundulika mapema inatibika.";}
+else if(s.indexOf("tendo")!==-1){j="TENDO LA NDOA: Baada ya kujifungua subiri wiki 6 hadi daktari akuruhusu. Baada ya upasuaji wiki 6-8. Tumia uzazi wa mpango.";}
+else{j="Nimekupata: "+s+". Andika: chanjo, mkunga, cancer, tendo. Kama ni dharura - damu, homa kali - nenda hospitali SASA.";}
+c.innerHTML+="<div class='card'><b>Wewe:</b> "+s+"</div><div class='card jibu'><b>AI:</b> "+j+"</div>";
+document.getElementById("swali").value="";
+}
+</script>
+</body>
+</html>
