@@ -1,193 +1,171 @@
-<!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mama Salama na Mtoto AI - Hospitali ya Kisasa</title>
-<style>
-body{font-family:Arial,sans-serif;background:#fff5f8;margin:0;padding:12px;color:#222}
-.top{display:flex;align-items:center;gap:10px;background:#fff;padding:12px;border-radius:14px}
-.logo{width:52px;height:52px;background:#fde2ec;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
-.logo b{font-size:32px;color:#e91e63}
-.logo i{position:absolute;color:#fff;font-size:20px;font-style:normal;font-weight:900;top:50%;left:50%;transform:translate(-50%,-50%)}
-.hero{background:#e91e63;color:#fff;padding:18px;border-radius:16px;margin-top:12px;text-align:center}
-.hero h1{margin:0;font-size:22px;line-height:1.2}
-.hero p{font-size:14px;line-height:1.5}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.stat{background:#fff;padding:12px;border-radius:14px;text-align:center;box-shadow:0 2px 6px #00000011}
-.stat b{font-size:22px;color:#e91e63;display:block}
-.stat span{font-size:12px;line-height:1.3;display:block}
-.card{background:#fff;padding:16px;border-radius:16px;margin-top:12px;box-shadow:0 2px 6px #00000011}
-.card h2{color:#e91e63;margin:0 0 8px 0;font-size:18px}
-.card p{line-height:1.6;font-size:15px}
-.search{display:flex;gap:8px;margin-top:10px}
-.search input{flex:1;padding:13px;border:2px solid #e91e63;border-radius:20px;font-size:16px}
-.search button{background:#e91e63;color:#fff;border:none;padding:13px 18px;border-radius:20px;font-weight:900}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid button{background:#fff;border:1px solid #ffd1e0;padding:10px;border-radius:12px;text-align:left;font-size:13px}
-.btn{background:#e91e63;color:#fff;padding:12px 18px;border-radius:20px;font-weight:900;border:none;width:100%;font-size:16px}
-.tag{background:#ffe3ec;color:#e91e63;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-</style>
-</head>
-<body>
+# ============================================================
+# MAMA SALAMA NA MTOTO AI - v3.0 - KAMILI - MWANZO HADI MWISHO
+# Mada 1 hadi 55 - Mtiririko sahihi, zinafuatana kama safari
+# Lugha 5: Kiswahili, English, Chinese, French, Arabic
+# Kila jibu: Maana, Chanzo/Sababu, Dalili, Athari na Faida,
+# Suluhisho, Lini Hospitali, Hitimisho Chanya
+# ============================================================
+# 👩🏾‍🍼 LOGO: Mama wa Kiafrika + Mtoto wake
+# 🏥 Hospitali ya Kisasa
+# 📢 KAULI MBIU: KUTOKOMEZA VIFO VITOKANAVYO NA UZAZI INAWEZEKANA
+# 🌍 Imethibitishwa na WHO - Shirika la Afya Duniani
+# 👨‍👩‍👧 Wazazi 5000+ | 👩🏾‍⚕️ Madaktari 200+
+# ✍️ Imetengenezwa na Mheshimiwa Remmy Kachinda
+# 📍 Dodoma | 2024 hadi 2026
+# ============================================================
 
-<!-- 1. LOGO -->
-<div class="top">
-<div class="logo"><b>❤</b><i>+</i></div>
-<div style="line-height:1.1"><div style="font-size:19px;font-weight:900">Mama Salama<br>na Mtoto AI</div><div style="font-size:12px;color:#e91e63;font-weight:bold">🏥 Hospitali ya Kisasa</div></div>
-<div style="margin-left:auto;text-align:right;font-size:12px">Kuhusu<br><span class="tag">Pakua App</span></div>
-</div>
+class MamaSalamaNaMtotoAI:
+    def __init__(self):
+        self.jina = "Mama Salama na Mtoto AI"
+        self.logo = "👩🏾‍🍼 Mama wa Kiafrika + Mtoto wake"
+        self.kauli_mbiu = "KUTOKOMEZA VIFO VITOKANAVYO NA UZAZI INAWEZEKANA"
+        self.mtengenezaji = "Imetengenezwa na Mheshimiwa Remmy Kachinda"
+        self.mahali = "Dodoma | 2024 hadi 2026"
+        self.thibitisho = "Imethibitishwa na WHO - Shirika la Afya Duniani"
+        self.takwimu = "Wazazi 5000+ | Madaktari 200+ | Hospitali ya Kisasa"
+        self.lugha = "sw"
+        self.lugha_zote = {"1":"sw","kiswahili":"sw","2":"en","english":"en","kingereza":"en","3":"zh","chinese":"zh","kichina":"zh","4":"fr","french":"fr","kifaransa":"fr","5":"ar","arabic":"ar","kiarabu":"ar"}
+        self.vichwa = {
+            "sw": {"maana":"MAANA","chanzo":"CHANZO / SABABU","dalili":"DALILI","athari":"ATHARI NA FAIDA","suluhisho":"SULUHISHO NI NINI","hospitali":"LINI KWENDA HOSPITALI","hitimisho":"HITIMISHO CHANYA","salamu":"Karibu Mama, mimi ni Mama Salama na Mtoto AI."},
+            "en": {"maana":"MEANING","chanzo":"CAUSE / REASON","dalili":"SYMPTOMS","athari":"EFFECTS AND BENEFITS","suluhisho":"WHAT IS THE SOLUTION","hospitali":"WHEN TO GO TO HOSPITAL","hitimisho":"POSITIVE CONCLUSION","salamu":"Welcome Mama, I am Mama Salama na Mtoto AI."},
+            "zh": {"maana":"含义","chanzo":"原因","dalili":"症状","athari":"影响和好处","suluhisho":"解决方案是什么","hospitali":"何时去医院","hitimisho":"积极结论","salamu":"欢迎妈妈，我是 Mama Salama na Mtoto AI。"},
+            "fr": {"maana":"SIGNIFICATION","chanzo":"CAUSE / RAISON","dalili":"SYMPTÔMES","athari":"EFFETS ET AVANTAGES","suluhisho":"QUELLE EST LA SOLUTION","hospitali":"QUAND ALLER À L'HÔPITAL","hitimisho":"CONCLUSION POSITIVE","salamu":"Bienvenue Maman, je suis Mama Salama na Mtoto AI."},
+            "ar": {"maana":"المعنى","chanzo":"السبب","dalili":"الأعراض","athari":"الآثار والفوائد","suluhisho":"ما هو الحل","hospitali":"متى تذهب إلى المستشفى","hitimisho":"خاتمة إيجابية","salamu":"أهلاً بكِ يا أمي، أنا Mama Salama na Mtoto AI."},
+        }
+        self.mada = self._pakia_mada_1_55()
 
-<!-- 2. TAKWIMU - HII NDIO MWANZO -->
-<div class="hero">
-<h1>MAMA 0, MTOTO 0</h1>
-<p>Hakuna Mama wala Mtoto anayepaswa kupotea kwa sababu ya kukosa taarifa, kukosa pesa, au kuchelewa hospitali.</p>
-</div>
+    def onyesha_logo(self):
+        print("="*62)
+        print("👩🏾‍🍼 MAMA SALAMA NA MTOTO AI")
+        print("🏥 Hospitali ya Kisasa")
+        print("📢 KAULI MBIU: KUTOKOMEZA VIFO VITOKANAVYO NA UZAZI INAWEZEKANA")
+        print("👩🏾‍🍼 Mama wa Kiafrika + Mtoto wake")
+        print("🌍 Imethibitishwa na WHO - Shirika la Afya Duniani")
+        print("👨‍👩‍👧 Wazazi 5000+ | 👩🏾‍⚕️ Madaktari 200+")
+        print("✍️ Imetengenezwa na Mheshimiwa Remmy Kachinda")
+        print("📍 Dodoma | 2024 hadi 2026")
+        print("="*62)
+        print(self.vichwa[self.lugha]["salamu"])
+        print("Chagua Lugha: 1.Kiswahili 2.English 3.Chinese 4.French 5.Arabic")
+        print("Andika namba 1-55 au neno kama chanjo, bima, mimba")
+        print("="*62)
 
-<div class="card">
-<h2>📊 TAKWIMU ZA KUSHTUA - KWA NINI APP HII IPO?</h2>
-<p>Usisome tu, elewa kwa nini lazima utumie App hii leo:</p>
-</div>
+    def badili_lugha(self, chaguo):
+        chaguo = str(chaguo).lower().strip()
+        if chaguo in self.lugha_zote:
+            self.lugha = self.lugha_zote[chaguo]
+            return True
+        return False
 
-<div class="stats">
-<div class="stat"><b>8 kati ya 10</b><span>Wamama wanachelewa kwenda kliniki kwa sababu hawajui dalili za hatari</span></div>
-<div class="stat"><b>70%</b><span>Ya vifo vya watoto wadogo vinatokana na magonjwa yanayozuilika kama kuhara, homa na pneumonia</span></div>
-<div class="stat"><b>1,500,000/=</b><span>Ndio gharama ya kujifungua kwa upasuaji bila bima. Na bima ni 0 hadi 50,000 tu</span></div>
-</div>
+    def jibu_mada(self, namba):
+        if namba not in self.mada:
+            return "Hakuna mada hiyo. Andika 1 hadi 55."
+        m = self.mada[namba]
+        v = self.vichwa[self.lugha]
+        jibu = f"\n📌 {m['kichwa']}\n"
+        jibu += f"\n{v['maana']}: {m['maana']}\n"
+        jibu += f"\n{v['chanzo']}: {m['chanzo']}\n"
+        jibu += f"\n{v['dalili']}: " + ", ".join(m['dalili']) + "\n"
+        jibu += f"\n{v['athari']}: {m['athari']}\n"
+        jibu += f"\n{v['suluhisho']}:\n" + "\n".join([f" - {x}" for x in m['suluhisho']]) + "\n"
+        jibu += f"\n🚨 {v['hospitali']}: {m['hospitali']}\n"
+        jibu += f"\n✅ {v['hitimisho']}: {m['hitimisho']}\n"
+        jibu += f"\n--- {self.mtengenezaji} | {self.mahali} | {self.thibitisho} ---\n"
+        jibu += f"📢 {self.kauli_mbiu}\n"
+        return jibu
 
-<div class="card">
-<p><b>Ukweli ni huu Mkuu:</b><br>
-Mama mmoja akifa, familia nzima inavunjika. Mtoto mmoja akifa, mama anabaki na majeraha ya moyo maisha yake yote. Vifo vingi hivi vinatokana na mambo 3 tu: <b>1. Kukosa taarifa sahihi, 2. Kukosa pesa ya hospitali, 3. Kuchelewa kufika hospitali.</b><br><br>
-App hii ya <b>Mama Salama na Mtoto AI</b> imetengenezwa kutatua matatizo hayo 3. Inakupa taarifa sahihi kwa Kiswahili rahisi, inakufundisha kuhusu BIMA, na inakuambia lini ni dharura ya kukimbia hospitali.</p>
-</div>
+    def tafuta(self, swali):
+        swali = swali.lower().strip()
+        if swali.isdigit():
+            n = int(swali)
+            if 1 <= n <= 55:
+                return self.jibu_mada(n)
+        maneno = swali.split()
+        bora = None; alama_bora = 0
+        for namba, m in self.mada.items():
+            maandishi = (m['kichwa'] + " " + m['maana'] + " " + m['chanzo']).lower()
+            alama = 0
+            for w in maneno:
+                if len(w) < 2: continue
+                if w in maandishi: alama += 2
+                if w in m['kichwa'].lower(): alama += 3
+            if alama > alama_bora:
+                alama_bora = alama; bora = namba
+        if bora:
+            return self.jibu_mada(bora)
+        return "Samahani, sikupata. Jaribu namba 1-55 au neno kama bima, chanjo, mimba, homa, kuhara, damu."
 
-<!-- 3. JINSI INAVYOFANYA KAZI -->
-<div class="card">
-<h2>🤔 APP HII INAFANYA KAZIJE?</h2>
-<p><b>Hatua 1:</b> Andika swali lako hapa chini - mfano 53 au bima au mimba<br>
-<b>Hatua 2:</b> App inakujibu papo hapo kwa Kiswahili rahisi<br>
-<b>Hatua 3:</b> Kama ni dharura, App inakuambia - NENDA HOSPITALI SASA<br>
-<b>Hatua 4:</b> Kama ni BIMA, App inakuambia ujiunge na BIMA SAWA ili usilipe pesa nyingi</p>
-</div>
+    def _pakia_mada_1_55(self):
+        return {
+            1: {"kichwa":"1. Takwimu za Vifo + Kauli Mbiu","maana":"Duniani kwa kila vizazi hai 100,000, wamama 197 wanafariki. Kwa kila vizazi hai 1,000, wachanga 17.2 wanafariki siku 28 za kwanza, na watoto 37.4 wanafariki kabla ya miaka 5. Mwaka 2018 ilikuwa 211 / 17.9 / 39-40. Tumepunguza kidogo tu, bado ni tatizo kubwa. KAULI MBIU YETU: KUTOKOMEZA VIFO VITOKANAVYO NA UZAZI INAWEZEKANA! Kila Mama na Mtoto Anastahili Kuishi!","chanzo":"Kuchelewa kwenda hospitali, kukosa elimu mapema, kukosa damu, maambukizi, kujifungulia nyumbani.","dalili":["Damu nyingi","Homa kali","Mtoto hanyonyi"],"athari":"ATHARI: Familia inapoteza mama, watoto wanabaki yatima. FAIDA YA KUJIFUNZA: Vifo 90% vinazuiika kama tukijua mapema. KUTOKOMEZA VIFO INAWEZEKANA.","suluhisho":["Jifunze mada zote 1-55 kwa mpangilio","Nenda kliniki mara 8","Jifungulie hospitali"],"hospitali":"Dalili yoyote ya hatari - nenda mara moja.","hitimisho":"KUTOKOMEZA VIFO VITOKANAVYO NA UZAZI INAWEZEKANA. Tanzania inaweza kufanya hivi. Wewe ni sehemu ya suluhisho."},
+            2: {"kichwa":"2. Elimu ya Afya ya Uzazi kwa Vijana","maana":"Vijana wanahitaji elimu kabla hawajapata mimba. Elimu mapema inazuia mimba za utotoni na vifo.","chanzo":"Aibu kuongea na vijana, kukosa walimu, mila.","dalili":["Msichana hajui hedhi ni nini","Kijana hajui VVU"],"athari":"ATHARI: Mimba za utotoni, VVU. FAIDA: Vijana wakielimishwa, wanamaliza shule na wanapata watoto wakiwa tayari.","suluhisho":["Fundisha vijana kujitunza","Ongea nao bila kuwafokea","Wapeleke kliniki rafiki za vijana"],"hospitali":"Msichana amebakwa au ana mimba - kliniki na polisi mara moja.","hitimisho":"Elimu mapema inaokoa maisha ya vijana."},
+            3: {"kichwa":"3. Ndoto za Utotoni na Mimba za Utotoni","maana":"Ndoto za utotoni ni malengo ya binti - kusoma, kuwa daktari. Mimba za utotoni ni mimba kwa msichana chini ya miaka 18, kabla mwili haujakomaa.","chanzo":"Kukosa elimu, umaskini, ndoa za utotoni, unyanyasaji, shinikizo la marafiki.","dalili":["Kukosa hedhi","Kutapika asubuhi","Kuacha shule","Mawazo, kujitenga"],"athari":"ATHARI: Hatari ya kufa wakati wa kujifungua mara 5 zaidi, fistula, mtoto uzito mdogo, kuacha shule. FAIDA YA KUZUIA: Msichana akimaliza shule, anapata kazi na watoto wakiwa tayari.","suluhisho":["Mfundishe bila kumfokea","Muweke shule - shule ni kinga","Kama mimba imetokea - usimfukuze, mpeleke kliniki MARA MOJA, msaidie kurudi shule","Ripoti unyanyasaji"],"hospitali":"Msichana chini ya 18 ana mimba - kliniki MARA MOJA. Damu, homa - HOSPITALI SASA HIVI.","hitimisho":"Ndoto ya binti yako ni muhimu kuliko mimba ya mapema. Mlinde, msomeshe."},
+            4: {"kichwa":"4. Kuanza Kliniki Mapema na Kujifungulia Vituo vya Afya","maana":"Kliniki ya wajawazito ni ziara ya mama kwa daktari. Kujifungulia kituo cha afya ni kujifungua hospitali, sio nyumbani.","chanzo":"Aibu, pesa, umbali, kusema 'mimba yangu haina shida'. Shida nyingi hazionekani kwa macho.","dalili":["Mama hajapima damu","Hajapima shinikizo","Hajapima VVU"],"athari":"ATHARI YA KUCHELEWA: Shida zinagundulika zimechelewa. FAIDA: Shida zinagundulika mapema, mama anapata dawa za damu, chanjo ya pepopunda, mpango wa kujifungua.","suluhisho":["Anza kliniki wiki 8-12, usisubiri tumbo likue","Nenda kliniki MARA 8","Beba kadi kila wakati","Jifungulie KITUO CHA AFYA"],"hospitali":"Damu inatoka, maji yamepasuka, uchungu umeanza - HOSPITALI SASA HIVI.","hitimisho":"Kliniki mapema ni zawadi bora kwa mtoto wako."},
+            5: {"kichwa":"5. Mpango wa Kujifungua + Vifaa Vyote","maana":"Kujiandaa kabla uchungu haujaja. Mama aliyejiandaa hajapata shida usiku wa manane.","chanzo":"Kutokuandaa pesa, usafiri, vifaa.","dalili":["Uchungu umeanza hakuna pesa","Hakuna dereva"],"athari":"ATHARI: Kuchelewa hospitali. FAIDA: Kufika mapema, kujifungua salama.","suluhisho":["VIFAA MAMA: Kanga 4, Taulo 2, Pedi 1 pakti, Sabuni, Chupi 3, Kadi ya kliniki, Pesa za dharura, Namba ya dereva","VIFAA MTOTO: Nguo 3, Shuka 2, Soksi na kofia, Pampers, Mafuta ya mtoto","VIFAA BABA: Pesa, Simu yenye chaji, Namba ya hospitali, Kadi ya bima"],"hospitali":"Uchungu umeanza, maji yamepasuka, damu inatoka - HOSPITALI.","hitimisho":"Mama aliyejiandaa hajapata shida usiku wa manane."},
+            6: {"kichwa":"6. Lishe kwa Mama Mjamzito","maana":"Mama mjamzito anakula kwa ajili ya watu wawili - yeye na mtoto. Lishe bora inamfanya mtoto akue vizuri.","chanzo":"Kukosa chakula, kula aina moja tu - ugali tu, kutapika sana, mila za kukataza vyakula.","dalili":["Kuchoka sana","Kizunguzungu","Kupungua uzito"],"athari":"ATHARI: Mtoto uzito mdogo, mama upungufu wa damu. FAIDA: Mtoto akili vizuri, mama ana nguvu, maziwa mengi.","suluhisho":["Kula mara 4-5 kwa siku","Kila mlo: Ugali/wali/viazi + Nyama/dagaa/mayai/maharage + Mboga + Matunda","Kunywa maji lita 3","Kunywa folic acid na dawa za damu kila siku","Kula karanga, ufuta, dagaa kila siku"],"hospitali":"Kutapika sana bila kula, kutoa damu, kupungua uzito - HOSPITALI.","hitimisho":"Kijiko kimoja cha dagaa ni dawa ya mtoto wako."},
+            7: {"kichwa":"7. Upungufu wa Damu kwa Mama","maana":"Damu kidogo mwilini. Mama anachoka, anakosa nguvu.","chanzo":"Kutokula vyakula vya damu, malaria, minyoo, kutoa damu nyingi wakati wa kujifungua.","dalili":["Kizunguzungu","Moyo unadunda","Uso umepauka","Kuchoka"],"athari":"ATHARI: Mama anashindwa kujifungua, mtoto anakosa oksijeni. FAIDA YA KUTIBU: Mama ana nguvu, anapona haraka.","suluhisho":["Kula dagaa, samaki, nyama, mchicha, kunde","Kunywa dawa za damu za kliniki","Lala kwenye chandarua"],"hospitali":"Kizunguzungu kali, moyo unadunda sana, uso umepauka sana - HOSPITALI.","hitimisho":"Damu ni nguvu ya mama."},
+            8: {"kichwa":"8. Ulalo Wakati wa Ujauzito","maana":"Ulalo sahihi ni kulala ubavu, hasa ubavu wa kushoto. Kulala chali au tumbo baada ya miezi 4 kunaweza kudhuru mtoto.","chanzo":"Wamama hawajafundishwa. Kulala chali baada ya miezi 4 - mfuko wa uzazi unakandamiza mishipa, damu kidogo inamfikia mtoto.","dalili":["Kizunguzungu akilala chali","Miguu kuvimba","Mtoto hasogei","Maumivu ya mgongo"],"athari":"ATHARI: Mtoto kukosa oksijeni, uzito mdogo, mimba kuharibika. FAIDA YA UBAVU WA KUSHOTO: Damu nyingi inamfikia mtoto, mtoto anakua vizuri.","suluhisho":["Kuanzia miezi 4 - lala ubavu wa kushoto kila wakati","Weka mto kati ya miguu na nyuma ya mgongo","Usilale chali wala tumbo baada ya miezi 4","Lala masaa 8 + pumzika mchana dakika 30"],"hospitali":"Mtoto hasogei masaa 12, damu inatoka, kizunguzungu kali - HOSPITALI SASA HIVI.","hitimisho":"Kulala ubavu wa kushoto ni zawadi rahisi unayompa mtoto wako kila usiku."},
+            9: {"kichwa":"9. Dalili za Hatari kwa Mama Mjamzito","maana":"Dalili zinazoonyesha mama na mtoto wako hatarini. Ukiona moja, usibaki nyumbani.","chanzo":"Shinikizo la damu, maambukizi, damu kidogo.","dalili":["Damu nyingi inatoka","Kichwa kikali + macho weusi","Miguu na uso kuvimba sana","Homa kali","Mtoto hasogei","Kutapika sana","Maji kupasuka kabla ya wakati"],"athari":"ATHARI: Kifo cha mama na mtoto kama ukichelewa. FAIDA YA KUFIKA MAPEMA: Maisha mawili yanaokoka.","suluhisho":["Usibaki nyumbani","Nenda hospitali mara moja","Mpe maji kama anaweza kunywa"],"hospitali":"DALILI YOYOTE HAPO JUU = HOSPITALI SASA HIVI.","hitimisho":"Kufika mapema kunaokoa maisha mawili."},
+            10: {"kichwa":"10. Maambukizi Mama Kwenda Mtoto - Wakati wa Ujauzito","maana":"Mama mwenye maambukizi anaweza kumpa mtoto tumboni. Mifano: VVU, Kaswende, Hepatitis B, Malaria.","chanzo":"Kuto pima mapema, kuto kunywa dawa.","dalili":["Homa kali","Vipele","Damu inatoka"],"athari":"ATHARI: Mtoto anazaliwa na maambukizi. FAIDA YA KUPIMA: Mtoto anazaliwa salama.","suluhisho":["Pima VVU na kaswende kliniki mapema","Kunywa dawa zote za kliniki","Nenda kliniki mara 8"],"hospitali":"Homa kali, vipele, damu inatoka - HOSPITALI.","hitimisho":"Kupima mapema kunaokoa mtoto."},
+            11: {"kichwa":"11. VVU na UKIMWI","maana":"VVU ni virusi vinavyoshambulia kinga ya mwili. UKIMWI ni hatua ya mwisho kama VVU havikutibiwa. VVU sio hukumu ya kifo.","chanzo":"Tendo bila kinga, damu yenye VVU, mama kwenda kwa mtoto bila dawa, sindano chafu.","dalili":["Homa ya mara kwa mara","Kupungua uzito","Kuhara muda mrefu","Vidonda mdomoni"],"athari":"ATHARI: Bila dawa kinga inashuka. FAIDA YA DAWA: ARV zinapunguza virusi hadi haviwezi kupimika, mama hawezi kumuambukiza mtoto.","suluhisho":["Pima VVU - wewe na mumewe, ni siri na bure","Kama una VVU - anza ARV MARA MOJA, kunywa kila siku","Tumia kondomu","Mama mjamzito - nenda kliniki mara 8, mnyonyeshe miezi 6 tu na dawa"],"hospitali":"Homa kali, kupumua shida, kuhara kali - HOSPITALI SASA HIVI.","hitimisho":"VVU ni ugonjwa kama mengine. Kupima na kunywa dawa ni ujasiri, sio aibu."},
+            12: {"kichwa":"12. Kazi Nzito na Kupumzika","maana":"Mama mjamzito na aliyejifungua anahitaji kupumzika. Kupumzika sio uvivu, ni dawa.","chanzo":"Kubeba vitu vizito, kulima muda mrefu, kukosa msaada.","dalili":["Damu inatoka baada ya kazi","Maumivu ya tumbo","Kuchoka"],"athari":"ATHARI: Mimba kuharibika, damu kutoka. FAIDA: Mtoto anakua vizuri, mama ana nguvu.","suluhisho":["Usibebe vitu vizito","Usilime muda mrefu","Lala saa 8","Baba na familia wasaidie kazi"],"hospitali":"Damu inatoka baada ya kazi nzito, maumivu makali ya tumbo - HOSPITALI.","hitimisho":"Kupumzika sio uvivu, ni dawa."},
+            13: {"kichwa":"13. Tendo la Ndoa - Kabla na Baada ya Kujifungua","maana":"Kabla: Kama mimba haina shida, tendo linaweza kuendelea hadi wiki za mwisho. Baada: Subiri angalau wiki 6 hadi daktari akuruhusu.","chanzo":"Kutokujua muda sahihi, shinikizo la mume.","dalili":["Damu baada ya tendo","Maumivu"],"athari":"ATHARI: Kama daktari amekataza na ukaendelea - hatari ya damu na maambukizi. FAIDA YA KUSUBIRI: Kidonda kinapona, mama anapona.","suluhisho":["Kabla: Kama daktari amekataza kwa sababu ya damu au maji kupasuka - simamisha","Baada: Subiri wiki 6, damu imesimama, kidonda kimepona","Tumia kinga na uzazi wa mpango"],"hospitali":"Damu nyingi baada ya tendo, maumivu makali - HOSPITALI.","hitimisho":"Muda wa kupona ni dawa. Ongea na mumewe kwa upendo."},
+            14: {"kichwa":"14. Uzazi wa Mpango","maana":"Kupanga watoto ili mama apumzike na watoto wakue vizuri.","chanzo":"Mama akipata mimba haraka baada ya kujifungua, mwili haujapona.","dalili":["Mama anachoka","Mtoto wa kwanza anakonda"],"athari":"ATHARI: Mama anachoka, watoto wanakonda. FAIDA: Mama anapona, watoto wanakua vizuri.","suluhisho":["Ongea na mumewe kabla","Nenda kliniki kuchagua njia - sindano, vidonge, kitanzi, kondomu","Kunyonyesha tu miezi 6 kunasaidia lakini sio kinga kamili"],"hospitali":"Kutokwa na damu nyingi baada ya kutumia njia, maumivu makali - HOSPITALI.","hitimisho":"Kupanga ni upendo kwa familia."},
+            15: {"kichwa":"15. Baba Kushiriki","maana":"Baba ni sehemu ya kulea mtoto, sio msaidizi tu.","chanzo":"Mila inayosema kulea ni kazi ya mama tu.","dalili":["Baba hataki kwenda kliniki"],"athari":"ATHARI: Mama anachoka peke yake. FAIDA: Mtoto anayelelewa na wazazi wote anakua na furaha.","suluhisho":["Baba amshike mtoto, ambadilishe nguo","Baba apeleke mama kliniki","Baba atoe pesa za lishe na usafiri","Baba amsikilize mama"],"hospitali":"Mama ana mawazo makali - msaidie kwenda hospitali.","hitimisho":"Mtoto anayelelewa na wazazi wote anakua na furaha."},
+            16: {"kichwa":"16. Haki za Mama","maana":"Kila mama ana haki. Haki ya huduma bora, kuamua kuhusu mwili wake, kutonyanyapaliwa, elimu na pesa.","chanzo":"Kunyimwa haki na mila na umaskini.","dalili":["Mama anakatazwa hospitali"],"athari":"ATHARI: Mama anafariki kwa kukosa haki. FAIDA: Mama mwenye haki ni mama mwenye afya.","suluhisho":["Dai haki yako hospitali","Ongea na viongozi","Tafuta msaada wa kisheria kama unanyimwa"],"hospitali":"Umeumia au umenyimwa matibabu - hospitali na polisi.","hitimisho":"Mama mwenye haki ni mama mwenye afya."},
+            17: {"kichwa":"17. Unyanyapaa","maana":"Kumnyanyasa mama kwa sababu ana VVU, ana ulemavu, ni kijana, amefanyiwa upasuaji, au amepoteza mtoto.","chanzo":"Kutokujua, hofu, mila.","dalili":["Mama anajitenga","Analia"],"athari":"ATHARI: Mama anakosa matibabu. FAIDA YA KUMHESHIMU: Mama anapata matibabu na anapona.","suluhisho":["Usimcheke, usimtenge","Msikilize, mpe moyo","Msaidie kama mama mwingine"],"hospitali":"Mama anataka kujidhuru - hospitali mara moja.","hitimisho":"Kila mama anastahili heshima, sio unyanyapaa."},
+            18: {"kichwa":"18. Ukatili wa Kijinsia","maana":"Kupigwa, kutukanwa, kulazimishwa, kunyimwa pesa, kutopewa ruhusa ya hospitali kwa sababu ya jinsia.","chanzo":"Mila, pombe, umaskini, kutokujua haki.","dalili":["Mama ana michubuko","Anaogopa kurudi nyumbani"],"athari":"ATHARI: Mama na mtoto wanafariki. FAIDA YA KUTOA TAARIFA: Mama anapata amani na matibabu.","suluhisho":["Sio kosa lako mama","Ongea na mtu unayemwamini","Nenda kituo cha afya au polisi"],"hospitali":"Umeumia, una damu, unaogopa kurudi nyumbani - HOSPITALI NA POLISI.","hitimisho":"Hakuna sababu ya kupigwa. Unastahili amani."},
+            19: {"kichwa":"19. Cancer kwa Mama - Matiti na Mlango wa Kizazi","maana":"Cancer ya Matiti na Mlango wa Kizazi ni hatari lakini inatibika ikigundulika mapema.","chanzo":"Kutopima mapema, VVU, kuvuta sigara.","dalili":["Kijimbe kwenye titi","Titi kubadilika umbo","Chuchu kutoa maji yenye damu","Damu baada ya tendo"],"athari":"ATHARI: Kama imechelewa, inaua. FAIDA YA KUPIMA: Inatibika kabisa ikigundulika mapema.","suluhisho":["Jichunguze matiti kila mwezi","Pima mlango wa kizazi kila mwaka kliniki","Kunyonyesha kunapunguza hatari ya cancer ya matiti"],"hospitali":"Kijimbe kigumu kisichosogea, damu inayotoka bila mpango - HOSPITALI.","hitimisho":"Kupima mapema ni kuokoa maisha."},
+            20: {"kichwa":"20. Mama Mwenye Mawazo na Msongo","maana":"Mama anahisi huzuni, analia sana, hapati usingizi, hataki mtoto.","chanzo":"Kuchoka, kukosa msaada, umaskini, unyanyapaa.","dalili":["Analia sana","Halali","Hataki mtoto"],"athari":"ATHARI: Mama anaweza kujidhuru. FAIDA YA KUMSAIDIA: Mama anapona na anamlea mtoto vizuri.","suluhisho":["Msikilize, usimcheke","Msaidie kazi","Mruhusu apumzike","Ongea na mtu unayemwamini"],"hospitali":"Anataka kujidhuru au kumdhuru mtoto, halali kabisa wiki 2 - HOSPITALI.","hitimisho":"Mawazo ni ugonjwa kama homa, unatibika."},
+            21: {"kichwa":"21. Mkunga wa Jadi na Mganga wa Kienyeji","maana":"Wanasaidia jamii lakini wana mipaka. Mila na sayansi zikishirikiana, mama anaokoka.","chanzo":"Imani za mila.","dalili":["Mama amepewa dawa za kienyeji wakati wa mimba"],"athari":"ATHARI: Dawa hatari zinaweza kuharibu mimba. FAIDA YA KUSHIRIKIANA: Mama anapata msaada na hospitali.","suluhisho":["Mkunga amsaidie mama kwenda hospitali, sio kujifungulia nyumbani","Mganga asimpe mama dawa za hatari wakati wa mimba","Tumia tiba zinazokubalika na daktari tu"],"hospitali":"Mama amepewa dawa na anatokwa damu - HOSPITALI.","hitimisho":"Mila na sayansi zikishirikiana, mama anaokoka."},
+            22: {"kichwa":"22. Kujifungua kwa Upasuaji","maana":"Mama anapasuliwa ili mtoto atoke salama. Upasuaji sio kushindwa, ni kuokoa maisha.","chanzo":"Mtoto amekaa vibaya, shinikizo, damu.","dalili":["Daktari amesema upasuaji"],"athari":"ATHARI: Bila upasuaji mama na mtoto wanafariki. FAIDA: Maisha mawili yanaokoka.","suluhisho":["Kaa hospitali hadi daktari akuruhusu","Usibebe vitu vizito wiki 6","Kula vyakula vya damu na protini","Safisha kidonda"],"hospitali":"Kidonda kinatoa usaha, kinanuka, homa kali, damu nyingi - HOSPITALI.","hitimisho":"Upasuaji sio kushindwa, ni kuokoa maisha."},
+            23: {"kichwa":"23. Dalili za Hatari Baada ya Mama Kujifungua","maana":"Baada ya kujifungua, mama bado yuko hatarini kwa siku 42. Hatari kubwa iko baada ya kujifungua.","chanzo":"Damu nyingi, maambukizi, shinikizo kupanda, damu kuganda.","dalili":["Damu nyingi - pedi inajaa kwa saa 1","Homa kali 38+","Sehemu ya uzazi inanuka, ina usaha","Kichwa kikali + macho weusi","Maumivu makali ya tumbo"],"athari":"ATHARI: Mama anaweza kufa ndani ya masaa machache. FAIDA YA KUFIKA MAPEMA: Damu inasimamishwa, mama anaokoka.","suluhisho":["Mama apumzike, asibebe vizito wiki 6","Angalia damu - pedi ikijaa kwa saa 1, nenda hospitali","Safisha sehemu ya uzazi, badilisha pedi kila saa 4","Nenda kliniki siku 7 na wiki 6 baada ya kujifungua"],"hospitali":"DALILI YOYOTE HAPO JUU = HOSPITALI SASA HIVI.","hitimisho":"Mama aliyejifungua anahitaji uangalizi kama mama mjamzito. Mlinde siku 42."},
+            24: {"kichwa":"24. Usafi wa Mama na Mtoto","maana":"Kujitunza baada ya kujifungua ili kuepuka maambukizi. Usafi ni dawa ya kwanza.","chanzo":"Maji machafu, mikono michafu.","dalili":["Sehemu ya uzazi inanuka","Homa"],"athari":"ATHARI: Maambukizi. FAIDA: Mama anapona haraka, mtoto hana magonjwa.","suluhisho":["Mama oga kila siku na maji safi na sabuni","Badilisha pedi kila saa 4","Mtoto osha kwa maji ya uvuguvugu, usiweke chochote kitovuni","Nawa mikono kabla ya kumshika mtoto"],"hospitali":"Sehemu ya uzazi inanuka, ina usaha, mama ana homa - HOSPITALI.","hitimisho":"Usafi ni dawa ya kwanza."},
+            25: {"kichwa":"25. Faida za Maziwa ya Mwanzo - Siyo Sumu","maana":"Maziwa ya mwanzo ni colostrum - maziwa ya kwanza ya njano, mazito, kidogo. Wengine wanasema ni sumu na wanayamwaga. Hiyo ni dhana potofu hatari.","chanzo":"Mila potofu, kukosa elimu.","dalili":["Maziwa ya njano, mazito"],"athari":"ATHARI YA KUYAMWAGA: Mtoto anakosa chanjo ya kwanza. FAIDA: Ni chanjo ya kwanza - ina kinga nyingi, inasafisha tumbo, inazuia homa ya manjano.","suluhisho":["Mpe mtoto maziwa ya mwanzo SAA 1 BAADA YA KUZALIWA - usiyamwage","Usimpe maji, uji, wala asali - maziwa ya mama tu","Waambie familia - maziwa ya njano ni dawa, sio sumu"],"hospitali":"Mtoto hanyonyi kabisa siku 1, mwili njano sana - HOSPITALI.","hitimisho":"Maziwa ya njano ni dhahabu. Usiyamwage."},
+            26: {"kichwa":"26. Kunyonyesha - Mikao 4","maana":"Kumpa mtoto maziwa ya mama tu kwa miezi 6 bila maji wala uji. Maziwa ya kwanza ya njano ni chanjo.","chanzo":"Wamama wanashindwa kwa sababu hawakufundishwa mkao sahihi.","dalili":["Mama anaumia chuchu","Mtoto hanyonyi vizuri"],"athari":"ATHARI YA MKAO MBAYA: Mama anaumia, mtoto hapati maziwa. FAIDA YA MKAO SAHIHI: Mtoto anashiba, mama haumwi.","suluhisho":["1. Kifua kwa kifua: Mama amekaa, mtoto tumbo kwa tumbo","2. Kulala ubavu: Mama na mtoto wamelala ubavu, mzuri usiku na baada ya upasuaji","3. Chini ya kwapa - Football: Mtoto chini ya kwapa, mzuri kwa mapacha","4. Kukaa wima: Mtoto amekaa wima, mzuri kwa mtoto anayejamba"],"hospitali":"Chuchu zimepasuka na usaha, titi limevimba na homa kali - HOSPITALI.","hitimisho":"Maziwa yako yanatosha, ni chakula bora zaidi duniani."},
+            27: {"kichwa":"27. Maziwa Hayatoki","maana":"Mama anaona maziwa kidogo au hayatoshi.","chanzo":"Kuto kunyonyesha mara nyingi, mawazo, maji kidogo, lishe duni, mkao mbaya.","dalili":["Mtoto analia sana","Mtoto hapati mkojo mara 6"],"athari":"ATHARI: Mtoto anakonda. FAIDA YA KUNYONYESHA MARA NYINGI: Maziwa yanaongezeka.","suluhisho":["Nyonyesha kila baada ya saa 2-3, hata usiku","Kunywa maji lita 3","Kula uji wa uwele, mtama, dagaa, mboga, karanga","Pumzika, punguza mawazo"],"hospitali":"Mtoto hapati mkojo mara 6 kwa siku, anakonda, analia bila kukoma - HOSPITALI.","hitimisho":"Ukizidi kunyonyesha, maziwa yanazidi kuongezeka."},
+            28: {"kichwa":"28. Huduma ya Kangaroo kwa Mtoto Njiti","maana":"Huduma ya Kangaroo ni kumweka mtoto njiti / uzito mdogo kifua kwa kifua na mama au baba, ngozi kwa ngozi, ili apate joto na maziwa.","chanzo":"Mtoto kuzaliwa kabla ya wakati au uzito mdogo chini ya kilo 2.5. Mwili wake hauwezi kutengeneza joto.","dalili":["Mtoto mdogo sana","Mwili baridi","Hanyonyi vizuri"],"athari":"ATHARI YA KUTOKUFANYA: Mtoto anapata baridi na kufa. FAIDA: Joto la mama ni bora kuliko mashine, mtoto anapata maziwa haraka, anaongezeka kilo haraka.","suluhisho":["Vua nguo, baki na nepi na kofia","Mweke kifua kwa kifua, kichwa upande","Mfunike na shuka, usimfunike uso","Fanya masaa 24, baba asaidiie mama akichoka","Mnyonyeshe kila saa 2"],"hospitali":"Mtoto ana baridi licha ya Kangaroo, hapumui vizuri, hanyonyi kabisa - HOSPITALI SASA HIVI.","hitimisho":"Kifua chako ndicho incubator bora zaidi duniani."},
+            29: {"kichwa":"29. Kitovu","maana":"Sehemu iliyobaki baada ya kukata kondo. Kitovu kikavu huanguka chenyewe siku 5-15.","chanzo":"Kuweka mafuta, majivu, dawa za kienyeji.","dalili":["Kitovu kinatoa usaha","Kinanuka"],"athari":"ATHARI: Maambukizi yanaweza kuua mtoto. FAIDA YA KUKIACHA KIKAVU: Kinaanguka chenyewe salama.","suluhisho":["Kiacha kiwe kavu na wazi","Usiweke mafuta, majivu, dawa ya kienyeji","Kisafishe na maji safi kama kimechafuka"],"hospitali":"Kitovu kinatoa usaha, kinanuka, ngozi karibu yake nyekundu na moto - HOSPITALI.","hitimisho":"Kitovu kikavu huanguka chenyewe siku 5-15."},
+            30: {"kichwa":"30. Dalili za Hatari kwa Mtoto Mchanga","maana":"Mtoto chini ya siku 28 yuko hatarini zaidi. Siku 28 za kwanza ndizo za kumtunza zaidi.","chanzo":"Maambukizi, baridi, kukosa maziwa.","dalili":["Hanyonyi kabisa","Mwili baridi au moto sana","Anapumua shida, kifua kinaingia ndani","Ngozi njano sana","Kitovu kinatoa usaha","Anatetemeka"],"athari":"ATHARI: Mtoto anaweza kufa ndani ya masaa. FAIDA YA KUFIKA MAPEMA: Mtoto anaokoka.","suluhisho":["Usimpe dawa nyumbani","Mweke joto","Mnyonyeshe kama anaweza","Nenda hospitali mara moja"],"hospitali":"DALILI YOYOTE = HOSPITALI SASA HIVI.","hitimisho":"Siku 28 za kwanza ndizo za kumtunza zaidi."},
+            31: {"kichwa":"31. Sababu za Mtoto Kufariki Baada ya Kuzaliwa","maana":"Watoto wengi wanafariki kwa sababu zinazozuilika.","chanzo":"Kukosa pumzi wakati wa kuzaliwa, kuzaliwa mapema, baridi, maambukizi, kukosa maziwa ya kwanza, kuchelewa hospitali.","dalili":["Mtoto hapumui","Baridi","Hanyonyi"],"athari":"ATHARI: Kifo. FAIDA YA KUZUIA: Vifo vingi vinazuiika.","suluhisho":["Jifungulie hospitali","Mweke mtoto kifua kwa kifua apate joto","Mnyonyeshe saa 1 baada ya kuzaliwa","Nenda hospitali haraka dalili zikionekana"],"hospitali":"Mtoto hapumui, ana baridi, hanyonyi - HOSPITALI SASA HIVI.","hitimisho":"Vifo vingi vya watoto vinazuiika."},
+            32: {"kichwa":"32. Maambukizi - Wakati wa Kujifungua","maana":"Mtoto anaweza kupata maambukizi akipita njia ya uzazi.","chanzo":"Mama ana maambukizi, kujifungulia nyumbani.","dalili":["Mtoto ana usaha machoni","Anapumua shida"],"athari":"ATHARI: Mtoto anapata maambukizi ya macho na mapafu. FAIDA YA HOSPITALI: Mtoto anapewa dawa za kuzuia mara baada ya kuzaliwa.","suluhisho":["Jifungulie hospitali","Usijifungulie nyumbani kama una maambukizi","Mpe mtoto chanjo na dawa za kuzuia mara baada ya kuzaliwa"],"hospitali":"Mtoto ana usaha machoni, anapumua shida - HOSPITALI.","hitimisho":"Kujifungua hospitali ni kinga."},
+            33: {"kichwa":"33. Maambukizi - Wakati wa Kunyonyesha","maana":"Baadhi ya maambukizi yanaweza kupita kwa maziwa. Lakini maziwa bado ni dawa kama mama anakunywa dawa.","chanzo":"VVU bila dawa, kutokunywa dawa.","dalili":["Mtoto anakonda","Anahara sana"],"athari":"ATHARI: Mtoto anaambukizwa. FAIDA YA DAWA: Mama akila dawa, mtoto hanaambukizwa na anakua vizuri.","suluhisho":["Kama una VVU, kunywa dawa kila siku na mnyonyeshe tu miezi 6","Usimpe maji wala uji miezi 6","Nenda kliniki kupima mtoto"],"hospitali":"Mtoto anakonda, anahara sana - HOSPITALI.","hitimisho":"Dawa za mama ni kinga ya mtoto."},
+            34: {"kichwa":"34. Chanjo za Mtoto","maana":"Chanjo ni kinga. Mtoto akipata chanjo anakuwa na askari mwilini wanaomkinga na polio, surua, kifua kikuu, homa ya ini na magonjwa mengine.","chanzo":"Kukosa kwenda kliniki, kuogopa chanjo, kusikia maneno ya uongo.","dalili":["Mtoto hajapata chanjo","Kadi ya chanjo haina muhuri"],"athari":"ATHARI: Mtoto anapata magonjwa yanayozuiika na anaweza kufa. FAIDA: Chanjo inaokoa maisha, ni bure, mtoto anakua na afya.","suluhisho":["Fuata ratiba yote ya chanjo kliniki","Chanjo ni bure Hospitali ya Kisasa na hospitali za umma","Beba kadi ya chanjo kila wakati","Baada ya chanjo mtoto anaweza kupata homa kidogo - ni kawaida"],"hospitali":"Mtoto ana homa kali baada ya chanjo, anatetemeka, anavimba sehemu ya chanjo sana - HOSPITALI.","hitimisho":"Chanjo ni zawadi ya kwanza kwa mtoto wako."},
+            35: {"kichwa":"35. Lishe Baada ya Miezi 6","maana":"Baada ya miezi 6 maziwa ya mama peke yake hayatoshi, mtoto anahitaji chakula kingine ili akue.","chanzo":"Kuchelewa kuanza chakula, kumpa chakula kibaya - maji tu, uji mwepesi.","dalili":["Mtoto anakonda","Hakui"],"athari":"ATHARI: Kudumaa, akili kukua polepole. FAIDA: Mtoto anakua vizuri, ana nguvu.","suluhisho":["Anza uji mzito, mboga zilizopondwa, matunda, dagaa, mayai","Endelea kunyonyesha hadi miaka 2","Mpe chakula mara 3-4 kwa siku"],"hospitali":"Mtoto anakonda sana, hawezi kula, anahara - HOSPITALI.","hitimisho":"Chakula cha kwanza ni shule ya mtoto."},
+            36: {"kichwa":"36. Kuhara na Kutapika","maana":"Kuhara ni choo laini mara nyingi. Hatari kubwa ni mtoto kupoteza maji mwilini.","chanzo":"Maji machafu, mikono michafu, maziwa machafu, chakula kichafu.","dalili":["Choo laini mara nyingi","Kutapika","Kinywa kikavu","Macho yameingia ndani"],"athari":"ATHARI: Mtoto anakosa maji na anaweza kufa ndani ya masaa. FAIDA YA ORS: ORS inarudisha maji na kuokoa maisha.","suluhisho":["Mpe ORS baada ya kila choo","Mpe maziwa ya mama mengi","Osha mikono, chemsha maji","Usimpe dawa za kuzuia kuhara bila daktari"],"hospitali":"Mtoto hajakojoa masaa 6, macho yameingia ndani, damu kwenye choo - HOSPITALI SASA HIVI.","hitimisho":"ORS ni dawa ya kwanza ya kuhara."},
+            37: {"kichwa":"37. Homa na Malaria kwa Mtoto","maana":"Homa ni mwili kuwa moto zaidi ya kawaida. Malaria ni hatari kubwa kwa watoto wadogo.","chanzo":"Mbu, maambukizi.","dalili":["Mwili moto","Kutetemeka","Kutapika","Kukosa hamu ya kula"],"athari":"ATHARI: Mtoto anaweza kupata degedege na kufa. FAIDA YA KUPIMA: Dawa sahihi inatolewa mapema, mtoto anapona haraka.","suluhisho":["Pima malaria kwanza kabla ya dawa","Lala kwenye chandarua kila siku","Mpe maji mengi, mvike nguo nyepesi"],"hospitali":"Homa kali + degedege, mtoto hazungumzi, hakojoi - HOSPITALI SASA HIVI.","hitimisho":"Pima kwanza, kisha tibu."},
+            38: {"kichwa":"38. Kikohozi na Pneumonia","maana":"Pneumonia ni maambukizi ya mapafu, inaua watoto wengi sana duniani.","chanzo":"Baridi, moshi wa jikoni, kutokunyonyesha, kutokupata chanjo.","dalili":["Kikohozi","Kupumua haraka","Kifua kinaingia ndani","Homa"],"athari":"ATHARI: Mtoto anakosa pumzi na kufa. FAIDA YA KUFIKA MAPEMA: Mtoto anaokoka na dawa.","suluhisho":["Mpe maji mengi","Usimpe dawa za kikohozi za watu wazima","Mweke mbali na moshi"],"hospitali":"Kupumua haraka, kifua kinaingia ndani, midomo blue - HOSPITALI SASA HIVI.","hitimisho":"Kupumua shida ni dharura."},
+            39: {"kichwa":"39. Minyoo na Upungufu wa Damu kwa Mtoto","maana":"Minyoo inakula chakula cha mtoto ndani ya tumbo. Damu kidogo inamfanya mtoto achoke na asiwe na nguvu.","chanzo":"Kucheza udongo, kula bila kunawa mikono, kutembea bila viatu.","dalili":["Tumbo kuuma","Kula udongo","Uso umepauka","Kukonda"],"athari":"ATHARI: Mtoto anakonda na hawezi kusoma vizuri. FAIDA YA DAWA: Mtoto anarudi na nguvu na anakua.","suluhisho":["Dawa za minyoo kila baada ya miezi 6","Osha mikono na sabuni, vaa viatu","Kula dagaa, mchicha, nyama"],"hospitali":"Tumbo limevimba sana, mtoto anatoa damu, anakonda sana - HOSPITALI.","hitimisho":"Dawa za minyoo ni kinga."},
+            40: {"kichwa":"40. Ukuaji na Kucheza kwa Mtoto","maana":"Mtoto anakua kwa hatua - kukaa, kutambaa, kutembea, kuongea. Kila mtoto ana kasi yake lakini kuna hatua za kawaida.","chanzo":"Kukosa chakula bora, kukosa kuchezeshwa na kuongelea.","dalili":["Mtoto hachezi","Hatembei kwa wakati","Haongei"],"athari":"ATHARI: Kuchelewa kukua na kuongea. FAIDA YA KUCHEZA: Akili inakua, mtoto anajifunza kuongea haraka.","suluhisho":["Cheza na mtoto kila siku","Mzungumzie, mpe nyimbo","Mpe chakula bora","Mpeleke kliniki kupima ukuaji kila mwezi"],"hospitali":"Mtoto alikuwa anatembea akaacha, haoni, hasikii - HOSPITALI.","hitimisho":"Kucheza ni shule ya kwanza ya mtoto."},
+            41: {"kichwa":"41. Ajali na Usalama wa Mtoto","maana":"Ajali nyingi nyumbani zinazuiika kama tukichukua tahadhari.","chanzo":"Moto, maji, dawa, umeme, kuanguka.","dalili":["Mtoto amechomeka","Ameanguka","Amemeza dawa"],"athari":"ATHARI: Kifo au ulemavu wa kudumu. FAIDA YA KUZUIA: Mtoto anaishi salama na furaha.","suluhisho":["Weka dawa na moto mbali na watoto","Usimwache mtoto majini peke yake hata dakika 1","Funika mashimo na visima","Weka umeme mbali"],"hospitali":"Mtoto amechomeka, amemeza sumu, ameanguka kichwa na kuzimia - HOSPITALI SASA HIVI.","hitimisho":"Kinga ni bora kuliko tiba."},
+            42: {"kichwa":"42. Usafi wa Mtoto na Mazingira","maana":"Usafi unazuia magonjwa mengi kama kuhara, minyoo na magonjwa ya ngozi.","chanzo":"Maji machafu, choo chafu, mikono michafu.","dalili":["Kuhara mara kwa mara","Minyoo"],"athari":"ATHARI: Magonjwa ya mara kwa mara, mtoto anakonda. FAIDA: Mtoto ana afya na anakua vizuri.","suluhisho":["Osha mikono na sabuni kabla ya kula na baada ya choo","Chemsha maji ya kunywa","Tumia choo safi, tupa kinyesi cha mtoto chooni"],"hospitali":"Kuhara na homa kali, mtoto anakonda - HOSPITALI.","hitimisho":"Usafi ni dawa ya kwanza."},
+            43: {"kichwa":"43. Mama Baada ya Kujifungua - Wiki 6","maana":"Mama anahitaji wiki 6 kupona kabisa baada ya kujifungua. Mwili unarudi kama zamani polepole.","chanzo":"Kutopumzika, kazi nzito, kukosa lishe.","dalili":["Damu inatoka","Maumivu ya tumbo","Kuchoka"],"athari":"ATHARI: Mama anapata maambukizi na kuchelewa kupona. FAIDA YA KUPUMZIKA: Mama anapona haraka na anamnyonyesha vizuri.","suluhisho":["Pumzika, usibebe vizito wiki 6","Kula vizuri - vyakula vya damu","Nenda kliniki siku 7 na wiki 6 baada ya kujifungua"],"hospitali":"Damu nyingi, homa, kidonda kinanuka - HOSPITALI.","hitimisho":"Mama aliyepumzika ni mama mwenye nguvu."},
+            44: {"kichwa":"44. Kujifungua Nyumbani - Hatari","maana":"Kujifungulia nyumbani ni hatari kubwa kwa mama na mtoto, hata kama mimba ilikuwa nzuri.","chanzo":"Imani, pesa, umbali, kusema 'mama yangu alijifungulia nyumbani'.","dalili":["Mama anatokwa damu nyumbani","Mtoto hapumui"],"athari":"ATHARI: Mama na mtoto wanafariki kwa kukosa msaada wa haraka. FAIDA YA HOSPITALI: Daktari yupo, dawa zipo, damu ipo, upasuaji upo.","suluhisho":["Jifungulie hospitali kila wakati","Weka pesa na usafiri mapema","Weka namba ya gari la wagonjwa"],"hospitali":"Uchungu umeanza - HOSPITALI, usijifungulie nyumbani.","hitimisho":"Hospitali ni nyumba salama ya kujifungulia."},
+            45: {"kichwa":"45. Damu Baada ya Kujifungua","maana":"Damu nyingi baada ya kujifungua ni muuaji namba 1 wa wamama duniani.","chanzo":"Kizazi kushindwa kujibana, kidonda, mimba kubwa.","dalili":["Pedi inajaa kwa saa 1","Kizunguzungu","Moyo unadunda"],"athari":"ATHARI: Mama anafariki ndani ya masaa machache. FAIDA YA KUFIKA MAPEMA: Damu inasimamishwa na mama anaokoka.","suluhisho":["Nenda hospitali mara moja","Mpe maji kama anaweza kunywa","Usimpe dawa za kienyeji"],"hospitali":"DAMU NYINGI = HOSPITALI SASA HIVI.","hitimisho":"Damu ni uhai, usiichezee."},
+            46: {"kichwa":"46. Shinikizo la Damu - Pre-eclampsia","maana":"Shinikizo la damu kupanda wakati wa mimba, ni hatari kubwa inayoitwa pre-eclampsia.","chanzo":"Mimba ya kwanza, mama mdogo au mkubwa, shinikizo la zamani.","dalili":["Kichwa kikali","Macho weusi","Miguu na uso kuvimba sana"],"athari":"ATHARI: Degedege na kifo cha mama na mtoto. FAIDA YA KUPIMA: Inagundulika mapema na inatibiwa.","suluhisho":["Pima shinikizo kila kliniki","Kula chumvi kidogo","Nenda kliniki mara 8"],"hospitali":"Kichwa kikali + macho weusi + kuvimba - HOSPITALI SASA HIVI.","hitimisho":"Kupima shinikizo ni kuokoa maisha."},
+            47: {"kichwa":"47. Kifafa cha Mimba - Eclampsia","maana":"Mama anatetemeka kama degedege wakati wa mimba au baada ya kujifungua, ni hatari kubwa.","chanzo":"Shinikizo kupanda sana bila kutibiwa.","dalili":["Kutetema","Kuzimia","Macho weusi"],"athari":"ATHARI: Mama na mtoto wanafariki. FAIDA YA HOSPITALI: Mama anaokolewa na dawa na kujifungua salama.","suluhisho":["Usimpe maji wala chakula akitetemeka","Mweke ubavu, usimshike kwa nguvu","Nenda hospitali haraka"],"hospitali":"MAMA ANATETEMEKA = HOSPITALI SASA HIVI.","hitimisho":"Eclampsia ni dharura, sio pepo wala uchawi."},
+            48: {"kichwa":"48. Mimba Kuharibika na Kifo cha Mtoto Tumboni","maana":"Mimba kuharibika ni uchungu mkubwa kwa familia. Mtoto kufa tumboni ni maumivu makubwa.","chanzo":"Maambukizi, shinikizo, ajali, kukosa damu.","dalili":["Damu inatoka","Mtoto hasogei siku nzima"],"athari":"ATHARI: Huzuni kubwa, mama anajilaumu. FAIDA YA MSAADA: Mama anapona na anapata mimba nyingine salama baadaye.","suluhisho":["Nenda hospitali mara moja","Pata msaada wa kisaikolojia","Subiri daktari akuruhusu mimba nyingine","Usiilaumu mama"],"hospitali":"Damu nyingi, mtoto hasogei siku nzima - HOSPITALI.","hitimisho":"Huzuni yako ni halali, utapona na utapata mtoto tena."},
+            49: {"kichwa":"49. Mapacha na Mimba Nyingi","maana":"Mama mwenye mapacha anahitaji uangalizi mara mbili zaidi kuliko mama mwenye mtoto mmoja.","chanzo":"Kurithi, dawa za uzazi, umri.","dalili":["Tumbo kubwa sana","Kuchoka sana","Kuvimba miguu"],"athari":"ATHARI: Kujifungua mapema, damu nyingi. FAIDA YA KLINIKI: Mapacha wanazaliwa salama hospitali.","suluhisho":["Nenda kliniki mara nyingi zaidi","Kula mara nyingi, vyakula vya damu","Jifungulie hospitali kubwa yenye madaktari"],"hospitali":"Uchungu mapema, damu inatoka - HOSPITALI.","hitimisho":"Mapacha ni baraka mara mbili, tunza mara mbili."},
+            50: {"kichwa":"50. Mtoto Njiti na Uzito Mdogo","maana":"Mtoto aliyezaliwa kabla ya wakati au kilo chini ya 2.5 ni njiti. Anahitaji uangalizi maalum.","chanzo":"Shinikizo, malaria, lishe duni, kazi nzito.","dalili":["Mtoto mdogo sana","Mwili baridi","Hanyonyi vizuri"],"athari":"ATHARI: Baridi na maambukizi yanaweza kumuua. FAIDA YA KANGAROO: Mtoto anakua haraka, anapata joto na maziwa.","suluhisho":["Fanya Kangaroo masaa 24 - kifua kwa kifua","Mnyonyeshe kila saa 2","Mweke joto kila wakati"],"hospitali":"Mtoto ana baridi licha ya Kangaroo, hapumui vizuri - HOSPITALI.","hitimisho":"Kifua chako ni incubator bora zaidi duniani."},
+            51: {"kichwa":"51. Homa ya Manjano kwa Mtoto","maana":"Homa ya manjano ni ngozi na macho kuwa njano kwa mtoto mchanga.","chanzo":"Ini la mtoto halijakomaa, damu kuvunjika.","dalili":["Ngozi njano","Macho njano","Mtoto analala sana"],"athari":"ATHARI: Kama ni kali sana, inaharibu ubongo. FAIDA YA KUGUNDUA MAPEMA: Inatibiwa na mtoto anapona.","suluhisho":["Mnyonyeshe mara nyingi","Mweke juani kidogo asubuhi kama ni njano kidogo"],"hospitali":"Njano sana, mtoto hanyonyi, analala sana - HOSPITALI.","hitimisho":"Njano kidogo ni kawaida, njano kali ni hatari."},
+            52: {"kichwa":"52. Kifua Kikuu na Magonjwa ya Kupumua","maana":"Kifua kikuu ni ugonjwa wa mapafu unaoambukiza na unatibika.","chanzo":"Bakteria hewani kutoka kwa mtu mwenye kifua kikuu.","dalili":["Kikohozi wiki 2+","Jasho usiku","Kukonda","Homa ya jioni"],"athari":"ATHARI: Inaua kama haikutibiwa. FAIDA YA MATIBABU: Inatibika kabisa na bure.","suluhisho":["Pima kifua kikuu kliniki","Kunywa dawa miezi 6 bila kukosa hata siku 1","Vaa mask, fungua madirisha"],"hospitali":"Kikohozi na damu, kupumua shida - HOSPITALI.","hitimisho":"Kifua kikuu kinatibika, usiogope kupima."},
+            53: {"kichwa":"53. BIMA YA AFYA - MSTARI WA BIMA","maana":"Bima sio gharama, bima ni kinga. Bila bima upasuaji ni 800,000 hadi 1,500,000. Na bima ni 0 hadi 50,000 tu. Mtoto kulazwa siku 3 bila bima ni 300,000, na bima ni bure.","chanzo":"Watu wanasema 'sikati bima, nikikata bima hospitali sipati dawa'. Tatizo sio bima, tatizo ni hospitali uliyochagua. Kwenye Hospitali ya Kisasa tunahakikisha dawa za mama na mtoto zinapatikana.","dalili":["Mama anakosa pesa ya hospitali","Familia inaomba msaada wa pesa"],"athari":"ATHARI YA KUKOSA BIMA: Mama anajifungulia nyumbani kwa kukosa pesa na anafariki. FAIDA YA BIMA: Kujifungua bure, vipimo 8 bure, chanjo bure, ultrasound bure, mtoto kulazwa bure.","suluhisho":["Kata BIMA SAWA leo ukiwa mzima","Bima ni kwa wajawazito pia","Chagua Hospitali ya Kisasa - dawa zipo, madaktari 200+ wapo","Wazazi 5000+ wamesha jiunga na Bima Sawa"],"hospitali":"Uchungu umeanza na huna bima - bado nenda hospitali, usikae nyumbani.","hitimisho":"Kata bima leo, bima ikubebe kesho. JIUNGE NA BIMA SAWA SASA."},
+            54: {"kichwa":"54. Dharura - Nini cha Kufanya","maana":"Dharura ni hali inayohitaji hospitali SASA HIVI, sio kesho, sio asubuhi.","chanzo":"Damu nyingi, degedege, kupumua shida, kuzimia.","dalili":["Damu nyingi","Mtoto hapumui","Mtu amezimia","Degedege"],"athari":"ATHARI YA KUCHELEWA: Kifo ndani ya dakika. FAIDA YA KUFIKA MAPEMA: Maisha mawili yanaokoka.","suluhisho":["Piga kelele kuomba msaada","Nenda hospitali haraka, usisubiri","Usimpe maji mtu aliyezimia","Weka namba ya Hospitali ya Kisasa kwenye simu"],"hospitali":"DHARURA YOYOTE = HOSPITALI SASA HIVI.","hitimisho":"Kila dakika ni muhimu kuokoa maisha."},
+            55: {"kichwa":"55. Mama Salama na Mtoto AI - App Yetu","maana":"App yetu ya Mama Salama na Mtoto AI inakusaidia kujua wiki ya mimba yako, tarehe ya kujifungua, chanjo ya mtoto, na dawa zilizopo. Unaweza kuuliza mada 1 hadi 55 na kupata majibu papo hapo kwa Kiswahili rahisi na lugha 5.","chanzo":"Wamama wanakosa taarifa sahihi kwa Kiswahili rahisi na kwa wakati.","dalili":["Mama hajui nini cha kufanya","Mama anaogopa kuuliza"],"athari":"ATHARI: Mama anachelewa hospitali. FAIDA YA APP: Mama anajua mapema, anafika mapema, anaokoka.","suluhisho":["Uliza mada 1-55 kwa namba au neno","Chagua lugha 5 - Kiswahili, English, Chinese, French, Arabic","Jiunge na Hospitali ya Kisasa na Bima Sawa","Wazazi 5000+ wameshatumia, Madaktari 200+ wanakusaidia"],"hospitali":"Dalili ya hatari - nenda hospitali, usisubiri App.","hitimisho":"KUTOKOMEZA VIFO VITOKANAVYO NA UZAZI INAWEZEKANA. Imetengenezwa na Mheshimiwa Remmy Kachinda, Dodoma 2024 hadi 2026."},
+        }
 
-<!-- 4. TAFTA SWALI -->
-<div class="card">
-<h2>🔍 TAFTA SWALI LAKO SASA - MADA 1 HADI 55</h2>
-<p>Andika namba au neno. Mfano: <b>53</b> kwa Bima, <b>1</b> kwa Mimba, <b>homa</b> kwa homa ya mtoto.</p>
-<div class="search"><input id="q" placeholder="Andika hapa: 53 au bima au mimba..."><button onclick="tafuta()">Tafuta</button></div>
-<div id="matokeo" style="margin-top:12px"></div>
-</div>
-
-<!-- 5. ORODHA YA MADA -->
-<div class="card">
-<h2>📚 MADA ZOTE 1 - 55 - Bonyeza Kusoma</h2>
-<div class="grid" id="orodha"></div>
-</div>
-
-<!-- 6. BIMA - MWISHO KWA KUWASHAWISHI -->
-<div class="card" style="background:#ffe3ec">
-<h2>🏥 MADA 53: BIMA YA AFYA - MSTARI WA BIMA</h2>
-<p>Watu wengi wanasema: Sikati bima, nikikata bima hospitali sipati dawa. Hii sio sababu ya kukaa bila bima. Tatizo sio bima, ni hospitali uliyochagua. Kwenye Hospitali ya Kisasa tunahakikisha dawa zipo. Kama dawa haipo, tunakuandikia dawa mbadala ambayo bima inailipia.</p>
-<p><b>Bima sio gharama, bima ni kinga.</b> Kata bima leo ukiwa mzima, ili siku ukiumwa, bima ikubebe wewe.</p>
-<button class="btn" onclick="tafutaMada(53)">SOMA MADA 53 KAMILI - BIMA YA AFYA</button>
-</div>
-
-<div class="card" style="text-align:center">
-<b>Mama Salama na Mtoto AI - Hospitali ya Kisasa</b><br><span style="font-size:12px">Lengo letu: Mama 0, Mtoto 0</span>
-</div>
-
-<script>
-const mada=[
-{no:1,t:"Mimba - Dalili za Mwanzo",c:"Dalili ni kukosa hedhi, kichefuchefu, uchovu, na kukojoa mara kwa mara. Pima mimba mapema na anza kliniki kabla ya wiki 12."},
-{no:2,t:"Kliniki ya Wajawazito",c:"Mama anatakiwa kwenda kliniki mara 8. Tunapima presha, damu, mkojo, na ukuaji wa mtoto. Usiikose kliniki."},
-{no:3,t:"Lishe ya Mama Mjamzito",c:"Kula vyakula vya aina 5 kila siku: wanga, protini, mboga, matunda, na maji mengi. Epuka pombe na sigara."},
-{no:4,t:"Dawa za Kuongeza Damu",c:"Mama anahitaji dawa za kuongeza damu na folic acid kila siku. Zinazuia ulemavu wa mtoto na anemia kwa mama."},
-{no:5,t:"Presha ya Mimba",c:"Kichwa kali, kizunguzungu, kuvimba uso na miguu ghafla ni dalili za presha ya mimba. Nenda hospitali haraka."},
-{no:6,t:"Kutokwa na Damu Mimba",c:"Kutokwa na damu wakati wa mimba ni hatari. Usikae nyumbani, nenda hospitali haraka."},
-{no:7,t:"Mtoto Kutochesa Tumboni",c:"Baada ya miezi 5 mtoto acheze kila siku. Kama siku nzima hachezi, kula kitu kitamu, lala upande wa kushoto dakika 30, kama bado hachezi nenda hospitali."},
-{no:8,t:"Kujifungua - Dalili",c:"Maumivu yanayokuja na kuondoka, maji kutoka, na damu kidogo ni dalili za kujifungua. Nenda hospitali."},
-{no:9,t:"Kawaida vs Upasuaji",c:"Daktari ndiye anaamua kama ni kawaida au upasuaji. Usikatae upasuaji kama daktari amesema ni lazima kuokoa maisha."},
-{no:10,t:"Baada ya Kujifungua",c:"Mama apumzike, ale vizuri, anywe maji. Kama damu nyingi, harufu mbaya, au homa, nenda hospitali."},
-{no:11,t:"Kunyonyesha Mtoto",c:"Mnyonyeshe maziwa ya mama tu miezi 6 ya kwanza. Maziwa ya kwanza ya manjano ni dawa na chanjo ya kwanza."},
-{no:12,t:"Mtoto Mchanga - Joto",c:"Mweke mtoto kifuani kwa mama ili apate joto. Vaa kofia na soksi. Usimwogeshe maji baridi."},
-{no:13,t:"Kitovu cha Mtoto",c:"Kitovu kiwe kavu na safi. Usikipake dawa za kienyeji. Kama kinanuka au usaha, nenda hospitali."},
-{no:14,t:"Homa ya Mtoto",c:"Mpime joto, mpe maji, mvike nguo nyepesi. Kama homa kali, degedege, au chini ya miezi 3, nenda hospitali."},
-{no:15,t:"Kuhara kwa Mtoto",c:"Mpe ORS na maji mengi. Usimpe dawa za kuzuia kuhara. Kama macho yameingia ndani na hajakojoa, nenda hospitali haraka."},
-{no:16,t:"Kikohozi na Mafua",c:"Mpe maji moto na maziwa ya mama. Kama anapumua kwa shida au midomo blue, nenda hospitali haraka."},
-{no:17,t:"Chanjo za Mtoto",c:"Chanjo zinamkinga dhidi ya polio, surua, kifua kikuu. Fuata ratiba yote. Chanjo ni bure."},
-{no:18,t:"Lishe Baada ya Miezi 6",c:"Baada ya miezi 6 anza uji, mboga, matunda, mayai, dagaa. Endelea kunyonyesha hadi miaka 2."},
-{no:19,t:"Kudumaa kwa Mtoto",c:"Kudumaa ni lishe duni na magonjwa ya mara kwa mara. Mpe vyakula vya aina nyingi na mpeleke kliniki kila mwezi."},
-{no:20,t:"Meno ya Mtoto",c:"Meno hutokea miezi 6. Mpe kitu safi cha kutafuna. Safisha kinywa kwa kitambaa safi."},
-{no:21,t:"Kupanga Uzazi",c:"Kupanga uzazi kunampa mama kupumzika. Kuna sindano, vidonge, kondomu, kitanzi. Jadili na daktari."},
-{no:22,t:"Mimba Nje ya Kizazi",c:"Maumivu makali upande mmoja, damu, kizunguzungu ni dharura. Nenda hospitali haraka."},
-{no:23,t:"Mimba Kuharibika",c:"Damu nyingi na maumivu makali mwanzo wa mimba, nenda hospitali. Usijilaumu, pata msaada wa daktari."},
-{no:24,t:"Kisukari cha Mimba",c:"Baadhi ya wamama wanapata kisukari mimba. Inahitaji lishe maalum na kupima sukari mara kwa mara."},
-{no:25,t:"Mama Mwenye VVU",c:"Mama mwenye VVU anaweza kuzaa mtoto asiye na VVU kama akitumia dawa vizuri na kufuata maelezo ya daktari."},
-{no:26,t:"Sonona Baada ya Kujifungua",c:"Huzuni kali baada ya kujifungua ni kawaida na inatibika. Ongea na mume, familia, au daktari. Usinyamaze."},
-{no:27,t:"Usafi wa Mama na Mtoto",c:"Nawa mikono kwa sabuni kabla ya kushika mtoto na kabla ya kula. Usafi unamkinga mtoto na magonjwa."},
-{no:28,t:"Malaria kwa Wajawazito",c:"Lala kwenye chandarua kila siku. Kama una homa, pima malaria haraka. Usinywe dawa bila kupima."},
-{no:29,t:"Kifua Kikuu",c:"Kikohozi zaidi ya wiki 2, jasho usiku, kukonda ni dalili za kifua kikuu. Pima haraka, matibabu ni bure."},
-{no:30,t:"Afya ya Akili ya Mama",c:"Mama anahitaji kupumzika na kusaidiwa na familia. Usimwache peke yake na mtoto siku nzima."},
-{no:31,t:"Maziwa Haitoshi",c:"Mtoto anaponyonya mara nyingi, maziwa yanaongezeka. Kula vizuri, kunywa maji, mnyonyeshe mara kwa mara."},
-{no:32,t:"Mtoto Kulia Sana",c:"Angalia njaa, amejisaidia, joto au baridi. Kama analia bila kukoma na ana homa, nenda hospitali."},
-{no:33,t:"Ajali za Nyumbani",c:"Weka dawa na vitu vyenye ncha kali mbali na watoto. Usimwache mtoto peke yake kwenye maji."},
-{no:34,t:"Ukuaji wa Mtoto",c:"Miezi 3 kuinua kichwa, miezi 6 kukaa, miezi 9 kutambaa, mwaka 1 kutembea. Kama anachelewa sana, nenda hospitali."},
-{no:35,t:"Kucheza na Mtoto",c:"Cheza na mtoto kila siku, mzungumzie. Kucheza ni shule ya kwanza ya mtoto, inamjenga akili."},
-{no:36,t:"Mimba za Utotoni",c:"Msichana chini ya 18 mwili wake haujatayari kuzaa. Mimba za utotoni ni hatari ya kifo. Watoto waende shule kwanza."},
-{no:37,t:"Ndoa za Utotoni",c:"Kuoa mtoto ni kosa na hatari kwa afya yake. Mtoto ana haki ya kusoma na kuwa na maisha mazuri."},
-{no:38,t:"Ukatili wa Kijinsia",c:"Kama umepigwa au umelazimishwa, sio kosa lako. Nenda hospitali, piga simu polisi, ongea na mtu unayemwamini."},
-{no:39,t:"Afya ya Baba",c:"Baba msindikize mke kliniki, msaidie kazi, weka pesa ya dharura. Baba bora ni yule anayeshiriki kulea mtoto."},
-{no:40,t:"Maandalizi ya Kujifungua",c:"Andaa mfuko mapema: nguo za mtoto, leso, pedi, sabuni, pesa ya gari. Jua hospitali utakayoenda."},
-{no:41,t:"Usafiri wa Dharura",c:"Weka namba ya gari la wagonjwa. Kama mama anatokwa na damu usiku, usisubiri asubuhi, toka haraka."},
-{no:42,t:"Maji Safi na Choo",c:"Kunywa maji safi yaliyochemshwa. Tumia choo safi. Kinyesi cha mtoto kitupie chooni."},
-{no:43,t:"Minyoo kwa Watoto",c:"Watoto wanahitaji dawa za minyoo kila baada ya miezi 6. Minyoo inamfanya mtoto akonde."},
-{no:44,t:"Upungufu wa Damu kwa Watoto",c:"Mtoto mweupe, mchovu, anakula udongo ni dalili za upungufu wa damu. Mpe dagaa, nyama, mboga za majani."},
-{no:45,t:"Kuumwa na Nyoka",c:"Usimfunge, usimnyonye sumu. Mpeleke hospitali haraka. Usipoteze muda kumuua nyoka."},
-{no:46,t:"Moto na Kuungua",c:"Mweke maji safi baridi dakika 20, usimpe dawa za meno au unga. Funika kwa kitambaa safi na nenda hospitali."},
-{no:47,t:"Magonjwa ya Ngozi",c:"Moge maji safi, vaa nguo safi za pamba. Kama vipele vina usaha au homa, nenda hospitali."},
-{no:48,t:"Macho ya Mtoto",c:"Macho mekundu, machozi au usaha, nenda hospitali. Usimwekee dawa za kienyeji machoni."},
-{no:49,t:"Masikio ya Mtoto",c:"Usaha masikioni, kusikia vibaya, nenda hospitali. Usimwekee mafuta masikioni."},
-{no:50,t:"Meno na Kinywa",c:"Mpe maji baada ya kula, usimpe pipi na soda. Mpeleke kwa daktari wa meno akiwa na mwaka 1."},
-{no:51,t:"Mama Baada ya Miaka 40",c:"Mama zaidi ya miaka 40 akipata mimba anahitaji uangalizi wa karibu zaidi. Anza kliniki mapema."},
-{no:52,t:"Msaada wa Kisaikolojia",c:"Kama familia inapitia msiba, ni kawaida kuhisi huzuni. Ongea na watu unaowaamini, na kama haishi nenda hospitali."},
-{no:53,t:"BIMA YA AFYA - MSTARI WA BIMA",c:"Wananchi wengi wanasema: Sikati bima, nikikata bima hospitali sipati dawa. Hii sio sababu ya kukaa bila bima. Tatizo sio bima, ni hospitali uliyochagua. Kwenye Hospitali ya Kisasa tunahakikisha dawa zipo. Kama dawa haipo, tunakuandikia dawa mbadala ambayo bima inailipia. Bila bima, kujifungua kwa upasuaji ni Tsh 800,000 hadi 1,500,000. Na bima ni Tsh 0 hadi 50,000 tu. Mtoto kulazwa siku 3 bila bima ni Tsh 300,000. Na bima ni bure. Bima sio kwa wagonjwa tu, ni kwa wajawazito. Vipimo zaidi ya 8, chanjo, ultrasound na kujifungua ni bure na bima. Hii ndio Mama 0, Mtoto 0. Sababu 5 za BIMA SAWA: 1 Unaokoa pesa. 2 Huna stress. 3 Unapata huduma kamili. 4 Familia yote inalindwa. 5 Hutakiwi kuomba msaada. Bima sio gharama, bima ni kinga. Kata bima leo ukiwa mzima."},
-{no:54,t:"Dharura - Nini cha Kufanya",c:"Mama anatokwa na damu nyingi, mtoto hapumui, mtu amezimia ni dharura. Mpeleke hospitali haraka, usimpe maji kama amezimia."},
-{no:55,t:"App Yetu - Mama Salama na Mtoto AI",c:"App yetu inakusaidia kujua wiki ya mimba, tarehe ya kujifungua, chanjo ya mtoto, na dawa zilizopo. Uliza maswali 1 hadi 55 na upate majibu papo hapo."}
-];
-function onyesha(no){
-let m=mada.find(x=>x.no===no);
-if(!m) return;
-document.getElementById('matokeo').innerHTML='<div class="card"><span class="tag">MADA '+m.no+'</span><h2>'+m.t+'</h2><p>'+m.c+'</p><button class="btn" onclick="tafutaMada(53)">JIUNGE NA BIMA SAWA</button></div>';
-window.scrollTo({top:350,behavior:'smooth'});
-}
-function tafutaMada(no){onyesha(no);}
-function tafuta(){
-let q=document.getElementById('q').value.toLowerCase().trim();
-if(!q){alert('Andika namba au neno, mfano 53 au bima');return;}
-if(!isNaN(q)){let n=parseInt(q);if(n>=1&&n<=55){onyesha(n);return;}}
-if(q.includes('bima')||q.includes('afya')){onyesha(53);return;}
-if(q.includes('mimba')){onyesha(1);return;}
-if(q.includes('kujifungua')||q.includes('kuzaa')){onyesha(8);return;}
-if(q.includes('mtoto')){onyesha(11);return;}
-if(q.includes('homa')){onyesha(14);return;}
-if(q.includes('kuhara')){onyesha(15);return;}
-if(q.includes('chanjo')){onyesha(17);return;}
-if(q.includes('lishe')){onyesha(3);return;}
-if(q.includes('damu')){onyesha(4);return;}
-if(q.includes('presha')){onyesha(5);return;}
-if(q.includes('dharura')){onyesha(54);return;}
-let f=mada.find(x=>(x.t.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)));
-if(f){onyesha(f.no);return;}
-document.getElementById('matokeo').innerHTML='<div class="card"><h2>Hakuna matokeo ya '+q+'</h2><p>Jaribu namba 1 hadi 55, au neno kama bima, mimba, homa.</p></div>';
-}
-let orodha=document.getElementById('orodha');
-mada.forEach(m=>{
-let b=document.createElement('button');
-b.innerHTML='<b>'+m.no+'. '+m.t+'</b>';
-b.onclick=()=>onyesha(m.no);
-orodha.appendChild(b);
-});
-document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter'){tafuta();}});
-</script>
-</body>
-</html>
+# ===== MWISHO - KUENDESHA APP =====
+if __name__ == "__main__":
+    app = MamaSalamaNaMtotoAI()
+    app.onyesha_logo()
+    while True:
+        swali = input("\nAndika (1-55 / neno / lugha 1-5 / toka): ").strip()
+        if swali.lower() in ["toka","exit","quit"]:
+            print("Asante Mama! KUTOKOMEZA VIFO VITOKANAVYO NA UZAZI INAWEZEKANA")
+            print("Imetengenezwa na Mheshimiwa Remmy Kachinda - Dodoma 2024 hadi 2026")
+            break
+        if swali.lower().startswith("lugha"):
+            app.badili_lugha(swali.split()[-1])
+            print(f"Lugha imebadilishwa: {app.lugha}")
+            continue
+        print(app.tafuta(swali))
